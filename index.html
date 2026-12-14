@@ -581,11 +581,12 @@ piano:{nome:'',nota:'',ids:[]},passi:true,last:{},
 coreo:[],csel:null,
 lezioni:[],lsel:null,
 diario:[],
-gopt:{min:60,focus:'equilibrato'},dform:{items:[],en:3},rip:{},rmode:'carte',vid:{},sess:null,
+gopt:{min:60,focus:'equilibrato'},dform:{items:[],en:3},rip:{},rmode:'elenco',vid:{},sess:null,
 piani:[]};
 try{const r=JSON.parse(localStorage.getItem('tessuti.v3')||'null');if(r)S=Object.assign(S,r)}catch(e){}
+S.rmode='elenco';
 const save=()=>{try{localStorage.setItem('tessuti.v3',JSON.stringify(S))}catch(e){}};
-let flv=-1,mty='tutti',mst='tutti',rty='tutti',rst='attivi',plv=0,delAsk='',msg='',fopen=false,ladding='',dopen=false,curV='oggi',rq=null,rshow=false,rres=[0,0],rpiano=null,cedit=-1,undo=null,utimer=0,tick=0,wlock=null,lastSaved=null;
+let flv=-1,mty='tutti',mst='tutti',rty='tutti',rst='tutti',plv=0,delAsk='',msg='',fopen=false,ladding='',dopen=false,curV='oggi',rq=null,rshow=false,rres=[0,0],rpiano=null,cedit=-1,undo=null,utimer=0,tick=0,wlock=null,lastSaved=null;
 const $=id=>document.getElementById(id);
 const isMine=id=>!!S.mine[id];
 const dots=l=>`<span class="lv" title="${LV[l]}">${[0,1,2].map(i=>`<i class="${i<=l?'on':''}"></i>`).join('')}<span>${LV[l]}</span></span>`;
@@ -660,10 +661,11 @@ return `<div class="plan pblock"><section><h3 class="h3 big">${P.n}</h3><div cla
 <button class="btn small" data-lascia="${P.l}">${delAsk==='p'+P.l?'Conferma':'Smetti di seguire'}</button></section></div>`}).join('');
 }
 /* ---------- ripasso ---------- */
+const RIPV=()=>Object.keys(S.mine).length?'Qui ripassi gli elementi del tuo spazio che stai imparando o che hai acquisito. Quando inizi a lavorare su un elemento, segnalo <b>In corso</b> nel <a href="#mio">Mio spazio</a>.':'Qui ripassi gli elementi del tuo spazio che stai imparando o che hai acquisito. Aggiungili dalla <a href="#libreria">Libreria</a>.';
 function ripElenco(){
-const xs=ALL.filter(x=>isMine(x.id)&&(rty==='tutti'||x.c===rty)&&(rst==='tutti'||(rst==='attivi'?S.mine[x.id].st!=='acquisita':S.mine[x.id].st===rst)));
-return `<details class="more" ${rty!=='tutti'||rst!=='attivi'?'open':''}><summary>Filtri</summary>${chipRow('rty',[['tutti','Tutti'],...Object.keys(COL).map(k=>[k,COL[k].t])],rty)}${chipRow('rst',[['attivi','Da ripassare'],['acquisita','Acquisite'],['tutti','Tutti']],rst)}</details>
-<div class="rv">${xs.length?xs.map(x=>`<article class="rc"><header><h3><a href="#mio-${x.id}">${x.n}</a></h3>${stPill(x.id)}</header>${x.d?`<span class="tag">${x.d} · ${x.w}</span>`:''}<ol>${x.p.map(s=>`<li>${s[0]}</li>`).join('')}</ol><p>${x.s[0]}</p>${S.mine[x.id].nota?`<p class="mn">${esc(S.mine[x.id].nota)}</p>`:''}</article>`).join(''):`<div class="empty">${Object.keys(S.mine).length?'Niente da ripassare con questi filtri.':'Aggiungi elementi al tuo spazio dalla <a href="#libreria">Libreria</a>.'}</div>`}</div>`;
+const xs=ALL.filter(x=>inRip(x.id)&&(rty==='tutti'||x.c===rty)&&(rst==='tutti'||S.mine[x.id].st===rst));
+return `<details class="more" ${rty!=='tutti'||rst!=='tutti'?'open':''}><summary>Filtri</summary>${chipRow('rty',[['tutti','Tutti'],...Object.keys(COL).map(k=>[k,COL[k].t])],rty)}${chipRow('rst',[['tutti','Tutti'],['corso','In corso'],['acquisita','Acquisite']],rst)}</details>
+<div class="rv">${xs.length?xs.map(x=>`<article class="rc"><header><h3><a href="#mio-${x.id}">${x.n}</a></h3>${stPill(x.id)}</header>${x.d?`<span class="tag">${x.d} · ${x.w}</span>`:''}<ol>${x.p.map(s=>`<li>${s[0]}</li>`).join('')}</ol><p>${x.s[0]}</p>${S.mine[x.id].nota?`<p class="mn">${esc(S.mine[x.id].nota)}</p>`:''}</article>`).join(''):`<div class="empty">${ALL.some(x=>inRip(x.id))?'Niente da ripassare con questi filtri.':RIPV()}</div>`}</div>`;
 }
 /* ---------- allenamento ---------- */
 const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
@@ -778,8 +780,9 @@ ${miss.length?`<p class="miss">Ancora da acquisire: ${miss.map(x=>link(x.id)).jo
 /* ---------- oggi ---------- */
 const SVGI=p=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
 const ST_ORD={corso:0,iniziare:1,acquisita:2};
+const inRip=id=>isMine(id)&&S.mine[id].st!=='iniziare';
 const isDue=id=>!S.rip[id]||S.rip[id].due<=today();
-const dueList=()=>ALL.filter(x=>isMine(x.id)&&isDue(x.id)).sort((a,b)=>ST_ORD[S.mine[a.id].st]-ST_ORD[S.mine[b.id].st]).map(x=>x.id);
+const dueList=()=>ALL.filter(x=>inRip(x.id)&&isDue(x.id)).sort((a,b)=>ST_ORD[S.mine[a.id].st]-ST_ORD[S.mine[b.id].st]).map(x=>x.id);
 const addDays=n=>{const d=new Date();d.setDate(d.getDate()+n);return ymd(d)};
 const FOCN={equilibrato:'equilibrato',forza:'forza',flessibilita:'flessibilità',figure:'figure'};
 function oggi(){
@@ -822,9 +825,9 @@ $('lres').innerHTML=`<div class="hsec"><h3>${xs.length} risultati</h3></div><div
 /* ---------- ripasso a carte ---------- */
 let rdone=[],ragain=new Set();
 function ripasso(){
-const mode=`<div class="mode"><h2 style="font-size:clamp(28px,4vw,38px)">Ripasso</h2><div class="seg">${[['carte','Carte'],['elenco','Elenco']].map(([k,n])=>`<button data-rmode="${k}" aria-pressed="${S.rmode===k}">${n}</button>`).join('')}</div></div>`;
+const mode=`<div class="mode"><h2 style="font-size:clamp(28px,4vw,38px)">Ripasso</h2><div class="seg">${[['elenco','Elenco'],['carte','Carte']].map(([k,n])=>`<button data-rmode="${k}" aria-pressed="${S.rmode===k}">${n}</button>`).join('')}</div></div>`;
 if(S.rmode==='elenco')return mode+'<p class="pre" style="margin:0 0 12px">I passaggi in parole chiave degli elementi che hai scelto.</p>'+ripElenco();
-if(!Object.keys(S.mine).length)return mode+'<div class="empty" style="margin-top:12px">Aggiungi elementi al tuo spazio dalla <a href="#libreria">Libreria</a>.</div>';
+if(!ALL.some(x=>inRip(x.id)))return mode+'<div class="empty" style="margin-top:12px">'+RIPV()+'</div>';
 if(rq===null){rq=dueList().slice(0,10);rdone=[];ragain=new Set()}
 const tot=rdone.length+rq.length;
 const bar=`<div class="fbar">${rdone.map(r=>`<span class="${r?'d':'c'}" style="${r?'':'background:var(--todo)'}"></span>`).join('')}${rq.map((_,i)=>`<span class="${i?'':'c'}"></span>`).join('')}</div>`;
@@ -909,7 +912,7 @@ const s=S.sess;
 if('rmode' in d){S.rmode=d.rmode;rq=null;save();render()}
 else if('rshow' in d){rshow=true;render()}
 else if('rok' in d||'rno' in d){const id=rq.shift();const ok='rok' in d;const b=ok?Math.min(4,(S.rip[id]?.b??-1)+1):0;S.rip[id]={b,due:addDays([1,3,7,14,30][b])};rdone.push(ok);if(!ok&&!ragain.has(id)){ragain.add(id);rq.push(id)}rshow=false;save();render()}
-else if('rall' in d){rq=ALL.filter(x=>isMine(x.id)).sort((a,b)=>ST_ORD[S.mine[a.id].st]-ST_ORD[S.mine[b.id].st]).map(x=>x.id);rdone=[];ragain=new Set();rshow=false;render()}
+else if('rall' in d){rq=ALL.filter(x=>inRip(x.id)).sort((a,b)=>ST_ORD[S.mine[a.id].st]-ST_ORD[S.mine[b.id].st]).map(x=>x.id);rdone=[];ragain=new Set();rshow=false;render()}
 else if('qadd' in d){const id=d.qadd;addMine(id);save();render();showUndo(byId[id].n+' aggiunta al mio spazio',()=>{delete S.mine[id]})}
 else if('sstart' in d){if(!S.gen)genera();const now=Date.now();S.sess={g:JSON.parse(JSON.stringify(S.gen)),f:0,acc:0,run:now,tacc:0,trun:now,done:[],end:false};save();location.hash='seduta'}
 else if('spause' in d){if(s.run){s.acc=el(s.acc,s.run);s.tacc=el(s.tacc,s.trun);s.run=s.trun=null;stopTick()}else{s.run=s.trun=Date.now();lockOn()}save();render()}
