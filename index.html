@@ -40,6 +40,12 @@ button{cursor:pointer}
 aside{position:sticky;top:12px}
 .search{width:100%;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);font-size:16px}
 .chips{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
+.racc{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 2px}
+.racc a{display:inline-flex;align-items:baseline;gap:5px;border:1.5px solid var(--line);background:var(--soft);border-radius:999px;padding:5px 12px;font-size:14px;font-weight:600;text-decoration:none;color:inherit}
+.racc span{color:var(--mute);font-weight:500;font-size:12.5px}
+.gen .chip{min-height:34px;padding:5px 11px;font-size:13.5px}
+.gen .btn{min-height:38px;padding:7px 12px;font-size:14px}
+.gen .btn.big{min-height:46px;font-size:16px}
 .chip{border:1.5px solid var(--line);background:var(--bg);border-radius:999px;padding:8px 13px;font-size:14px;font-weight:500;min-height:40px}
 .chip[aria-pressed=true]{background:var(--silk);border-color:var(--silk);color:#fff}
 .list{display:grid;gap:8px;max-height:calc(100vh - 200px);overflow:auto;padding:2px 4px 8px 2px}
@@ -262,7 +268,7 @@ body{padding-bottom:calc(72px + env(safe-area-inset-bottom,0px))}
 .lrow a{text-decoration:none;color:inherit}
 .lrow b{font-family:Sora,sans-serif;font-size:16px}
 .lrow small{display:flex;gap:6px;align-items:center;color:var(--mute);font-size:13px;flex-wrap:wrap}
-.plus{width:44px;height:44px;border:1.5px solid var(--silk);border-radius:12px;background:var(--bg);color:var(--silk);display:grid;place-items:center;font-size:22px;line-height:1}
+.plus{width:38px;height:38px;border:1.5px solid var(--silk);border-radius:12px;background:var(--bg);color:var(--silk);display:grid;place-items:center;font-size:22px;line-height:1}
 .plus.on{border-color:var(--ok);color:var(--ok)}
 .lgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:6px}
 .tiles3{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:8px}
@@ -670,9 +676,10 @@ return `<details class="more" ${rty!=='tutti'||rst!=='tutti'?'open':''}><summary
 /* ---------- allenamento ---------- */
 const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const W8={corso:3,iniziare:2,acquisita:1};
-const pool=(arr,n,pref)=>{const m=arr.filter(x=>isMine(x.id)).map(x=>({x,w:(pref?W8[S.mine[x.id].st]:1)+Math.random()*2})).sort((a,b)=>b.w-a.w).map(o=>o.x);let r=m.slice(0,n);if(r.length<n){const lv=Math.max(0,...ALL.filter(x=>isMine(x.id)).map(x=>x.l));r=r.concat(shuf(arr.filter(x=>!isMine(x.id)&&x.l<=lv)).slice(0,n-r.length))}return r.map(x=>x.id)};
+const LVG=()=>S.gopt.lv??Math.max(0,...ALL.filter(x=>isMine(x.id)).map(x=>x.l));
+const pool=(arr,n,pref)=>{const m=arr.filter(x=>isMine(x.id)&&x.l<=LVG()).map(x=>({x,w:(pref?W8[S.mine[x.id].st]:1)+Math.random()*2})).sort((a,b)=>b.w-a.w).map(o=>o.x);let r=m.slice(0,n);if(r.length<n){const lv=LVG();r=r.concat(shuf(arr.filter(x=>!isMine(x.id)&&x.l<=lv)).slice(0,n-r.length))}return r.map(x=>x.id)};
 function genera(){
-const o=S.gopt,fo=o.focus;const lv=Math.max(0,...ALL.filter(x=>isMine(x.id)).map(x=>x.l));
+const o=S.gopt,fo=o.focus;const lv=LVG();
 const W={risc:15,fond:10,fig:35,trans:8,cond:17,stretch:15};
 if(fo==='forza'){W.cond+=12;W.fig-=12}if(fo==='flessibilita'){W.stretch+=15;W.fig-=10;W.cond-=5}if(fo==='figure'){W.fig+=12;W.cond-=7;W.fond-=5}
 const f=emptyF();
@@ -684,7 +691,7 @@ f.cond.items=pool(E,fo==='forza'?3:2,true);
 f.stretch.items=pool(SR,fo==='flessibilita'?4:2,true);
 let tot=0;FASI.forEach(p=>{f[p.k].min=Math.max(5,Math.round(o.min*W[p.k]/100/5)*5);tot+=f[p.k].min});f.fig.min+=o.min-tot;
 const FN={equilibrato:'equilibrato',forza:'forza',flessibilita:'flessibilità',figure:'figure'};
-S.gen={nome:`Allenamento ${FN[fo]}, ${o.min} min`,obiettivo:'',corsi:'',fasi:f};save();
+S.gen={nome:`Allenamento ${FN[fo]}, ${LV[lv].toLowerCase()}, ${o.min} min`,obiettivo:'',corsi:'',fasi:f};save();
 }
 const totMin=o=>FASI.reduce((s,p)=>s+(+o.fasi[p.k].min||0),0);
 function ptxt(o){let t=(o.nome||'Senza titolo')+` (${totMin(o)} min)\n`;if(o.obiettivo)t+='Obiettivo: '+o.obiettivo+'\n';if(o.corsi)t+='Corsi: '+o.corsi+'\n';
@@ -692,7 +699,7 @@ FASI.forEach(p=>{const ph=o.fasi[p.k];if(!ph.items.length&&!ph.nota)return;t+=`\
 function allenamento(){
 const o=S.gopt;if(!S.gen)genera();const g=S.gen;
 return sec('Allenamento di oggi','Composto con gli elementi del tuo spazio, dando precedenza a quelli in corso.')+
-`<div class="plan"><section><div class="gopt"><b>Durata</b>${chipRow('gmin',[[45,'45 min'],[60,'60 min'],[90,'90 min']],o.min)}<b>Obiettivo</b>${chipRow('gfocus',[['equilibrato','Equilibrato'],['forza','Forza'],['flessibilita','Flessibilità'],['figure','Figure']],o.focus)}</div>
+`<div class="plan gen"><section><div class="gopt"><b>Livello</b>${chipRow('glv',[[0,'Principiante'],[1,'Intermedio'],[2,'Avanzato']],LVG())}<b>Durata</b>${chipRow('gmin',[[45,'45 min'],[60,'60 min'],[90,'90 min']],o.min)}<b>Obiettivo</b>${chipRow('gfocus',[['equilibrato','Equilibrato'],['forza','Forza'],['flessibilita','Flessibilità'],['figure','Figure']],o.focus)}</div>
 <button class="btn main big" data-sstart>Inizia l'allenamento</button>
 <div class="row" style="margin-top:12px"><button class="btn" data-gen>Genera un altro</button><details class="more inline"><summary>Altro</summary><div class="row"><button class="btn" data-gdiary>Segna come fatto oggi</button><button class="btn" data-gsave>Salva come scheda lezione</button><button class="btn" data-gcopy>Copia</button></div></details></div>${msg?`<p class="ok">${msg}</p>`:''}</section>
 <section><div class="phases">${FASI.map(p=>{const ph=g.fasi[p.k];return `<div class="ph"><header><h3>${p.t}</h3><b>${ph.min} min</b></header><ul>${ph.items.map(id=>`<li>${link(id)}${byId[id].d?` <span class="tag">${byId[id].d}</span>`:''}${byId[id].c!=='transizioni'&&!isMine(id)?' <span class="tag">dalla libreria</span>':''}</li>`).join('')}</ul></div>`}).join('')}</div>
@@ -811,10 +818,10 @@ const ready=ALL.filter(x=>!isMine(x.id)&&x.pre.every(acq)).sort((a,b)=>(b.pre.le
 const almost=ALL.filter(x=>!isMine(x.id)&&x.pre.length&&x.pre.filter(p=>!acq(p)).length===1).sort((a,b)=>a.l-b.l).slice(0,3);
 const tiles=[...Object.keys(COL).map(k=>[k,COL[k].t,COL[k].it.length]),['percorsi','Percorsi',PERC.length]];
 return `<input class="search" id="lq" type="search" placeholder="Cerca in tutta la libreria" aria-label="Cerca in tutta la libreria" style="margin-top:4px">
+<nav class="racc" aria-label="Raccolte">${tiles.map(([k,n,c])=>`<a href="#${k}">${n}<span>${c}</span></a>`).join('')}</nav>
 <div id="lres"></div><div id="lhub">
 ${ready.length?`<div class="hsec"><h3>Pronte per te</h3><span class="tag">prerequisiti acquisiti</span></div><div class="lgrid">${ready.map(x=>lrow(x)).join('')}</div>`:''}
-${almost.length?`<div class="hsec"><h3>Quasi pronte</h3><span class="tag">manca un passo</span></div><div class="lgrid">${almost.map(x=>lrow(x,'manca '+byId[x.pre.find(p=>!acq(p))].n)).join('')}</div>`:''}
-<div class="hsec"><h3>Raccolte</h3></div><div class="tiles3">${tiles.map(([k,n,c])=>`<a href="#${k}"><b>${n}</b><span>${c}</span></a>`).join('')}</div></div>`;
+${almost.length?`<div class="hsec"><h3>Quasi pronte</h3><span class="tag">manca un passo</span></div><div class="lgrid">${almost.map(x=>lrow(x,'manca '+byId[x.pre.find(p=>!acq(p))].n)).join('')}</div>`:''}</div>`;
 }
 function libSearch(){
 const q=$('lq').value.trim().toLowerCase();$('lhub').hidden=!!q;
@@ -993,6 +1000,7 @@ else if('segui' in d){const l=+d.segui;PERC.find(p=>p.l===l).ids.forEach(addMine
 else if('lascia' in d){if(delAsk!=='p'+d.lascia){delAsk='p'+d.lascia;render()}else{delAsk='';S.seguiti=S.seguiti.filter(l=>l!==+d.lascia);save();render()}}
 else if('rty' in d){rty=d.rty;render()}
 else if('rst' in d){rst=d.rst;render()}
+else if('glv' in d){S.gopt.lv=+d.glv;genera();render()}
 else if('gmin' in d){S.gopt.min=+d.gmin;genera();render()}
 else if('gfocus' in d){S.gopt.focus=d.gfocus;genera();render()}
 else if('gen' in d){genera();render()}
