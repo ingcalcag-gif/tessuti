@@ -1,5 +1,5 @@
 // Generato da build.py: non modificare a mano.
-const VERSIONE = '3ef4a093821a';
+const VERSIONE = '8f44a8d2186b';
 const CACHE = 'tessuti-' + VERSIONE;
 const FILE = [
   "./",

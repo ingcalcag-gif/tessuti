@@ -576,16 +576,15 @@ const VIEWS=GROUPS.flatMap(g=>g[2].map(v=>v[0]));
 const sampleLez=()=>({id:'l1',nome:'Principianti 1: salita e foot lock',obiettivo:'Salire in sicurezza e chiudere il primo foot lock.',corsi:'Principianti lunedì, Principianti giovedì',fasi:{risc:{min:15,items:['riscaldamento','stretch-polsi','sospensione-attiva'],nota:'Insistere su spalle attive'},fond:{min:10,items:['presa','avvolgimento-gamba'],nota:''},fig:{min:20,items:['salita-russa','foot-lock'],nota:'A coppie, uno prova e uno osserva'},trans:{min:5,items:['tr-posa-discesa'],nota:''},cond:{min:5,items:['ginocchia-petto'],nota:''},stretch:{min:5,items:['apertura-spalle','posteriori'],nota:''}}});
 const mk=(st,d,nota)=>({st,add:daysAgo(d),nota:nota||'',...(st==='acquisita'?{acq:daysAgo(Math.max(0,d-12))}:{})});
 let S={
-mine:{'salita-russa':mk('acquisita',30),'foot-lock':mk('corso',20,'A sinistra il nodo scivola: ricontrollare il verso dell\'avvolgimento.'),'doppio-foot-lock':mk('iniziare',6),'inversione-terra':mk('corso',14,'Senza slancio: partire dalle ginocchia al petto.'),'arabesque':mk('iniziare',6),'riscaldamento':mk('acquisita',30),'presa':mk('acquisita',30),'spalle-attive':mk('acquisita',30),'verifica':mk('acquisita',30),'discesa-mani':mk('acquisita',30),'avvolgimento-gamba':mk('corso',20),'sospensione-attiva':mk('corso',25),'hollow-body':mk('corso',25),'ginocchia-petto':mk('iniziare',10),'apertura-spalle':mk('corso',25),'stretch-polsi':mk('acquisita',30),'posteriori':mk('iniziare',10)},
-check:{'foot-lock':[true,true,true],'inversione-terra':[true,true]},seguiti:[0],
-piano:{nome:'Corso principianti, dicembre',nota:'Ripassate a casa la preparazione delle spalle.',ids:['salita-russa','foot-lock','inversione-terra','presa','sospensione-attiva']},passi:true,last:{},
-coreo:[{id:'c1',nome:'Prima coreografia',musica:'Brano lento, circa 2:30',nota:'',items:[{fig:'salita-russa',tempo:'0:00',nota:'Entrata dal fondo, salita lenta guardando in alto'},{fig:'foot-lock',tempo:'0:25',nota:'A metà altezza'},{fig:'arabesque',tempo:'0:40',nota:'Verso il pubblico, braccio lungo'},{fig:'tr-cambio-piede',tempo:'0:55',nota:''},{fig:'doppio-foot-lock',tempo:'1:05',nota:''},{fig:'croce',tempo:'1:15',nota:'Tenere 4 tempi'},{txt:'Discesa a mani alternate e chiusura a terra',tempo:'2:10',nota:'Inchino'}]}],csel:'c1',
-lezioni:[sampleLez()],lsel:'l1',
-diario:[{id:'d1',data:daysAgo(1),min:75,en:4,items:['salita-russa','foot-lock','arabesque','hollow-body'],nota:'Foot lock stabile a destra, a sinistra ancora scivola.'},{id:'d2',data:daysAgo(4),min:60,en:3,items:['inversione-terra','ginocchia-petto','apertura-spalle'],nota:'Inversione da terra con un po\' di slancio, lavorare sul core.'},{id:'d3',data:daysAgo(9),min:60,en:5,items:['salita-russa','presa','sospensione-attiva'],nota:'Prima salita fino in cima.'},{id:'d4',data:daysAgo(16),min:60,en:4,items:['salita-russa','presa','hollow-body'],nota:''}],
+mine:{},check:{},seguiti:[],
+piano:{nome:'',nota:'',ids:[]},passi:true,last:{},
+coreo:[],csel:null,
+lezioni:[],lsel:null,
+diario:[],
 gopt:{min:60,focus:'equilibrato'},dform:{items:[],en:3},rip:{},rmode:'carte',vid:{},sess:null,
-piani:[{id:'pi1',nome:'Corso principianti, dicembre',nota:'Ripassate a casa la preparazione delle spalle.',ids:['salita-russa','foot-lock','inversione-terra','presa','sospensione-attiva'],data:daysAgo(2)}]};
-try{const r=JSON.parse(localStorage.getItem('tessuti.v2')||'null');if(r)S=Object.assign(S,r)}catch(e){}
-const save=()=>{try{localStorage.setItem('tessuti.v2',JSON.stringify(S))}catch(e){}};
+piani:[]};
+try{const r=JSON.parse(localStorage.getItem('tessuti.v3')||'null');if(r)S=Object.assign(S,r)}catch(e){}
+const save=()=>{try{localStorage.setItem('tessuti.v3',JSON.stringify(S))}catch(e){}};
 let flv=-1,mty='tutti',mst='tutti',rty='tutti',rst='attivi',plv=0,delAsk='',msg='',fopen=false,ladding='',dopen=false,curV='oggi',rq=null,rshow=false,rres=[0,0],rpiano=null,cedit=-1,undo=null,utimer=0,tick=0,wlock=null,lastSaved=null;
 const $=id=>document.getElementById(id);
 const isMine=id=>!!S.mine[id];
@@ -723,7 +722,7 @@ function lezioni(){
 const L=curL();
 const tabs=`<div class="chips">${S.lezioni.map(k=>`<button class="chip" data-ls="${k.id}" aria-pressed="${L&&k.id===L.id}">${esc(k.nome||'Senza titolo')}</button>`).join('')}<button class="chip" data-lnew>+ Nuova</button></div>`;
 const head=sec('Schede lezione');
-if(!L)return head+tabs;
+if(!L)return head+tabs+'<div class="empty" style="margin-top:12px">Nessuna scheda lezione. Tocca <b>+ Nuova</b> per preparare una lezione da riusare nei tuoi corsi.</div>';
 return head+tabs+`<div class="plan" style="margin-top:8px"><section>
 <label class="field">Titolo<input id="lnome" value="${esc(L.nome)}"></label>
 <label class="field">Obiettivo<input id="lobj" value="${esc(L.obiettivo)}"></label>
@@ -760,7 +759,7 @@ return c.items.length?t:t+'Sequenza vuota.';
 function coreo(){
 const c=curCo();
 const tabs=`<div class="chips">${S.coreo.map(k=>`<button class="chip" data-cs="${k.id}" aria-pressed="${c&&k.id===c.id}">${esc(k.nome||'Senza titolo')}</button>`).join('')}<button class="chip" data-cnew>+ Nuova</button></div>`;
-if(!c)return sec('Coreografie')+tabs;
+if(!c)return sec('Coreografie')+tabs+'<div class="empty" style="margin-top:12px">Nessuna coreografia. Tocca <b>+ Nuova</b> per comporne una con le tue figure, i tempi della musica e gli appunti.</div>';
 const figs=c.items.filter(i=>byId[i.fig]?.c==='figure').map(i=>byId[i.fig]);const uniq=[...new Set(figs)];
 const miss=uniq.filter(x=>S.mine[x.id]?.st!=='acquisita');
 return sec('Coreografie')+tabs+
