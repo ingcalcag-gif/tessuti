@@ -337,6 +337,49 @@ body.focus{padding-bottom:0!important}
 .crow .edit .in2{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
 .crow .edit textarea,.crow .edit input{padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);font-size:16px;width:100%}
 @media(prefers-reduced-motion:reduce){.bar span{transition:none}}
+/* ---------- impostazioni e commenti ---------- */
+.tabs{margin-left:auto}
+.gear{align-self:center;flex:none;width:44px;height:44px;margin:0 -8px 6px 0;display:grid;place-items:center;border:0;background:none;color:#f2d9e5;border-radius:12px}
+.gear svg{width:24px;height:24px}
+.dlg{color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:20px;padding:18px;width:min(520px,calc(100vw - 32px));max-height:min(86vh,86dvh);overflow:auto;overscroll-behavior:contain}
+.dlg::backdrop{background:rgb(10 3 12/.6)}
+.dlg.lite::backdrop{background:rgb(10 3 12/.25)}
+.dlg h2{font-size:24px}
+.dlg h3{font-size:16px;color:var(--mute);margin:18px 0 8px}
+.dh2{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px}
+.dlg .x{flex:none;width:44px;height:44px;margin:-6px -8px -6px 0;border:0;background:none;font-size:26px;line-height:1;color:var(--mute);border-radius:12px}
+.swr{display:flex;gap:14px;align-items:center;justify-content:space-between;width:100%;text-align:left;border:1.5px solid var(--line);border-radius:14px;background:var(--bg);padding:14px}
+.swr b{display:block}.swr small{color:var(--mute);font-size:14px}
+.swr i{flex:none;width:50px;height:30px;border-radius:15px;background:var(--line);position:relative}
+.swr i::after{content:"";position:absolute;left:3px;top:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:left .15s}
+.swr[aria-checked=true] i{background:var(--silk)}.swr[aria-checked=true] i::after{left:23px}
+.dlg textarea,.dlg input{width:100%;padding:11px 13px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);font-size:16px}
+.dlg .row{margin-top:12px}
+.dlg .row .main{flex:1}
+.cwhere{margin:0 0 10px;font-size:14px;color:var(--mute);overflow-wrap:anywhere}
+.cwhere b{display:block;color:var(--ink);font-size:16px}
+.cmi{border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:8px;overflow-wrap:anywhere}
+.cmi header{display:flex;gap:10px;align-items:baseline;font-size:14px;color:var(--mute)}
+.cmi header b{color:var(--silk)}
+.cmi p{margin:6px 0 8px;white-space:pre-wrap}
+.cbar{position:fixed;z-index:26;left:50%;transform:translateX(-50%);bottom:20px;display:flex;gap:6px;align-items:center;background:var(--plum);color:#fbeef4;border:1.5px solid rgb(255 255 255/.25);border-radius:16px;padding:6px;width:max-content;max-width:calc(100vw - 20px);box-shadow:0 8px 24px rgb(0 0 0/.45)}
+.cbar[hidden],.cbox[hidden],.cover[hidden],.cpin[hidden]{display:none}
+.cbar span{padding:0 8px;font-weight:600;font-size:14px;line-height:1.25}
+.cbar button{border:0;border-radius:11px;background:rgb(255 255 255/.12);color:#fff;font-weight:600;font-size:14px;min-height:44px;padding:6px 13px}
+.cbar [data-b=no],.cbar:not(:has([data-b=no])) button{flex:none}
+.cbar button.main{background:var(--silk)}
+.cover{position:fixed;inset:0;z-index:24;cursor:crosshair}
+.cbox{position:fixed;z-index:23;pointer-events:none;border:3px solid var(--silk);border-radius:12px;background:color-mix(in srgb,var(--silk) 14%,transparent)}
+.cpin{position:fixed;z-index:22;width:28px;height:28px;border-radius:50% 50% 50% 4px;border:2px solid #fff;background:var(--silk);color:#fff;font:700 13px/1 Sora,sans-serif;padding:0;box-shadow:0 2px 8px rgb(0 0 0/.5)}
+.cpin::after{content:"";position:absolute;inset:-8px}
+body.commenti{padding-bottom:90px!important}
+body.commenti .toast{bottom:92px}
+@media(max-width:600px){
+.dlg{margin:auto auto 0;width:100%;max-width:100%;border-radius:20px 20px 0 0;border-width:1.5px 0 0;padding-bottom:calc(18px + env(safe-area-inset-bottom,0px))}
+body.commenti:not(.focus) .cbar{bottom:calc(76px + env(safe-area-inset-bottom,0px))}
+body.commenti:not(.focus){padding-bottom:calc(146px + env(safe-area-inset-bottom,0px))!important}
+body.commenti:not(.focus) .toast{bottom:calc(144px + env(safe-area-inset-bottom,0px))}
+}
 </style>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#3a0f3e">
@@ -352,6 +395,7 @@ body.focus{padding-bottom:0!important}
 <div class="topin">
 <a class="brand" href="#oggi"><svg viewBox="0 0 40 48" aria-hidden="true"><rect x="8" y="0" width="24" height="4" rx="2" fill="#c9b3cc"/><path d="M18 4C15 16 9 28 7 48h7c1-18 4-30 6-44z" fill="#e0457f"/><path d="M22 4c3 12 9 24 11 44h-7c-1-18-4-30-6-44z" fill="#b8144f"/></svg><h1>Tessuti</h1></a>
 <nav class="tabs" id="tabs"></nav>
+<button class="gear" id="gear" aria-label="Impostazioni"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-2.8 1.17V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0-1.17-2.8H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.6 1.65 1.65 0 0 0 10 3.09V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 2.8 1.17l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button>
 </div>
 </header>
 <nav class="sub" id="sub"></nav>
@@ -366,6 +410,11 @@ body.focus{padding-bottom:0!important}
 <main id="main"></main>
 </div>
 <div id="toast" class="toast" hidden></div>
+<div id="cpins"></div>
+<div class="cover" id="cover" hidden></div>
+<div class="cbox" id="cbox" hidden></div>
+<div class="cbar" id="cbar" role="group" aria-label="Commenti" hidden></div>
+<dialog class="dlg" id="dlg" aria-labelledby="dlgt"></dialog>
 <script>
 // Copyright (c) 2009 Kazuhiko Arase
 // Licensed under the MIT license:
@@ -1048,8 +1097,179 @@ app.addEventListener('change',e=>{if(e.target.id==='cnome'||e.target.id==='lnome
 app.addEventListener('input',e=>{if(e.target.id==='lq')libSearch();if(e.target.id==='snote'&&lastSaved){const r=S.diario.find(x=>x.id===lastSaved);if(r){r.nota=e.target.value;save()}}});
 $('toast').addEventListener('click',e=>{if(e.target.closest('button')&&undo){const f=undo;hideUndo();f();save();render()}});
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&curV==='seduta'&&S.sess&&S.sess.run)lockOn()});
-addEventListener('hashchange',render);
-render();
+/* ---------- impostazioni e modalità commenti ----------
+   I commenti stanno in localStorage "tessuti.commenti", separati dai dati dell'app.
+   Si inviano come testo leggibile + link #commenti=…, che li riapre al loro posto. */
+let CM={on:false,nome:'',list:[]};
+try{CM=Object.assign(CM,JSON.parse(localStorage.getItem('tessuti.commenti')||'{}'))}catch(e){}
+const cmSave=()=>{try{localStorage.setItem('tessuti.commenti',JSON.stringify(CM));return true}catch(e){return false}};
+const CMK=[['cambiare','Da cambiare'],['idea','Idea'],['piace','Mi piace'],['domanda','Domanda']];
+const CMKN=Object.fromEntries(CMK);
+const dlg=$('dlg');
+let cmPick=false,cmSel=null,cmDraft=null,cmAsk='',cmRaf=0,cmIn=null,cmNote='';
+const cmN=n=>n===1?'1 commento':n+' commenti';
+const cmClean=s=>String(s||'').replace(/\s+/g,' ').trim();
+const cmReg=el=>el.closest('#main,#sub,#list,#filt,#ahead,#tabs,aside,.top');
+/* schermata a cui appartiene un elemento: scheda, sezione oppure "*" per le parti sempre visibili */
+function cmScreen(el){
+const r=el&&cmReg(el);
+if(r&&(r.id==='tabs'||r.classList.contains('top')))return '*';
+if((!r||r.id==='main')&&(COL[curV]||curV==='mio')){const it=curItem();const det=app.classList.contains('detail')||innerWidth>=900;if(it&&det)return (curV==='mio'?'mio-':'')+it.id}
+return curV;
+}
+function cmTitle(s){
+if(s==='*')return 'Barra di navigazione';if(s==='ricevi')return 'Piano ricevuto';
+const mio=s.startsWith('mio-')&&byId[s.slice(4)],it=mio||(!VIEWS.includes(s)&&byId[s]);
+const v=mio?'mio':it?it.c:s,g=GROUPS.find(g=>g[2].some(k=>k[0]===v));if(!g)return 'App';
+const n=g[2].find(k=>k[0]===v)[1];return [...new Set([g[0],n,...(it?[it.n]:[])])].join(' › ');
+}
+const cmText=el=>cmClean(/^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName)?el.getAttribute('aria-label')||el.placeholder||el.closest('label')?.textContent:el.innerText||el.getAttribute('aria-label')||el.title||el.closest('[aria-label]')?.getAttribute('aria-label'));
+const cmLabel=el=>{const h=el.querySelector?.('h2,h3,b');const t=el.tagName==='VIDEO'?'Video':cmText(h&&cmText(h)&&cmText(el).length>25?h:el)||'Riquadro';return t.length>60?t.slice(0,57).trimEnd()+'…':t};
+const cmSig=el=>cmText(el).replace(/\d+/g,'#').slice(0,90);
+const cmTag=el=>el.tagName.toLowerCase()+[...el.classList].filter(c=>/^[a-z][\w-]*$/i.test(c)&&c!=='on').map(c=>'.'+c).join('');
+const cmRoot=r=>r.id?'#'+r.id:r.tagName==='ASIDE'?'aside':'.top';
+function cmAnchor(el){
+const r=cmReg(el);if(!r)return null;const p=[];
+for(let n=el;n!==r;n=n.parentElement)p.unshift([...n.parentElement.children].indexOf(n)+1);
+return {r:cmRoot(r),p,g:cmTag(el),x:cmSig(el)};
+}
+/* ritrova l'elemento: stesso testo, altrimenti stesso posto se è l'unico del suo tipo */
+function cmFind(c){
+const a=c.el;if(!a)return null;let r;try{r=document.querySelector(a.r)}catch(e){}if(!r)return null;
+let n=r;for(const i of a.p){n=n&&n.children[i-1]}
+let all=[];try{all=[...r.querySelectorAll(a.g)]}catch(e){}
+if(n&&n!==r&&cmTag(n)===a.g&&cmSig(n)===a.x)return n;
+if(a.x){const m=all.find(e=>cmSig(e)===a.x);if(m)return m}
+return n&&all.length===1&&all[0]===n?n:null;
+}
+const cmHere=c=>c.s==='*'||c.s===curV||c.s===cmScreen(null);
+const cmVis=el=>el.getClientRects().length>0;
+const cmBig=el=>{const b=el.parentElement?.closest('.hero,.tile,.card,.lrow,.box,.step,.rc,.fcard,.ph,.ist,.si,.share,.now,.log li,.route li,.stats>div,.vid,.seg,.racc,.phases,.steps,section,article');return b&&cmReg(b)&&!b.contains(cmReg(el))?b:null};
+function cmBox(el){const b=$('cbox');if(!el){b.hidden=true;return}const r=el.getBoundingClientRect();b.hidden=false;Object.assign(b.style,{left:r.left-4+'px',top:r.top-4+'px',width:r.width+8+'px',height:r.height+8+'px'})}
+function cmPins(){
+cmRaf=0;const P=$('cpins');if(!CM.on){P.innerHTML='';return}
+const phone=innerWidth<=600&&!document.body.classList.contains('focus');const floor=innerHeight-(phone?$('tabs').offsetHeight:0);const used=new Map();
+const html=CM.list.map((c,i)=>{
+if(!cmHere(c))return '';const el=cmFind(c);if(!el||!cmVis(el))return '';
+const r=el.getBoundingClientRect(),k=used.get(el)||0;used.set(el,k+1);const y=r.top-12,x=Math.max(2,Math.min(innerWidth-32,r.right-16-k*24));
+const L=el.closest('.list')?.getBoundingClientRect();
+if(y<-30||(c.s!=='*'&&y>floor-20)||(L&&(r.top<L.top-4||r.top>L.bottom-8)))return '';
+return `<button class="cpin" data-c="${esc(c.id)}" style="left:${x}px;top:${Math.max(2,y)}px" aria-label="Commento ${i+1}">${i+1}</button>`}).join('');
+if(P._h!==html){P._h=html;P.innerHTML=html}
+if(cmSel&&dlg.open)cmBox(cmSel);
+}
+const cmPlace=()=>{if(CM.on&&!cmRaf)cmRaf=requestAnimationFrame(cmPins)};
+function cmBar(){
+document.body.classList.toggle('commenti',CM.on);const b=$('cbar');b.hidden=!CM.on;$('cover').hidden=!(CM.on&&cmPick);
+if(!CM.on){cmPick=false;$('cpins').innerHTML='';$('cpins')._h='';cmBox(null);return}
+b.innerHTML=cmPick?`<span>Tocca la parte da commentare</span><button data-b="tutta">Tutta la schermata</button><button data-b="no">Annulla</button>`
+:`<button class="main" data-b="pick">Commenta</button><button data-b="list">Elenco (${CM.list.length})</button><button data-b="esci">Esci</button>`;
+cmPlace();
+}
+const cmHead=t=>`<div class="dh2"><h2 id="dlgt">${t}</h2><button class="x" data-d="chiudi" aria-label="Chiudi">×</button></div>`;
+const cmShow=(html,lite)=>{dlg.classList.toggle('lite',!!lite);dlg.innerHTML=html;if(!dlg.open)dlg.showModal()};
+function impostazioni(){
+cmShow(cmHead('Impostazioni')+`<button class="swr" role="switch" aria-checked="${CM.on}" data-d="sw"><span><b>Modalità commenti</b><small>Tocca una parte dell'app e scrivi cosa ne pensi</small></span><i></i></button>
+${CM.list.length?`<div class="row"><button class="btn" data-d="lista">Vedi i commenti (${CM.list.length})</button></div>`:''}
+<details class="more"><summary>Ho ricevuto dei commenti</summary><textarea id="cmin" rows="4" placeholder="Incolla qui il messaggio ricevuto" aria-label="Messaggio ricevuto"></textarea><div class="row"><button class="btn main" data-d="incolla">Apri i commenti</button></div><p class="miss" id="cmerr" role="alert"></p></details>`);
+}
+/* scrittura */
+function cmWrite(el,c){
+cmSel=el;const base=el;
+cmDraft=c?{...c}:{s:cmScreen(el),el:el?cmAnchor(el):null,l:el?cmLabel(el):'',k:'cambiare',t:''};
+cmDraft.base=base;cmDraft.big=!c&&el?cmBig(el):null;cmDraft.sc=c?'':el?'el':'tutta';
+if(el&&!el.closest('#tabs')){const y=el.getBoundingClientRect().top;if(innerWidth<=600)scrollBy(0,y-90);else if(y<60||y>innerHeight-120)scrollBy(0,y-160)}
+cmForm();cmBox(el);$('cmt').focus();
+}
+function cmForm(){
+const d=cmDraft,edit=!!d.id,ro=edit&&!d.mio;const chip=(k,v,n,on)=>`<button class="chip" data-d="${k}" data-v="${v}" aria-pressed="${on}">${n}</button>`;
+cmShow(cmHead(edit?'Commento '+(CM.list.findIndex(c=>c.id===d.id)+1):'Nuovo commento')+`<p class="cwhere"><b>${esc(d.l||'Tutta la schermata')}</b>${esc(cmTitle(d.s))}${edit&&!d.mio?' · '+esc(d.a):''}</p>
+${d.base&&!edit?`<div class="chips">${chip('sc','el','Questa parte',d.sc==='el')}${d.big?chip('sc','big','Riquadro intero',d.sc==='big'):''}${chip('sc','tutta','Tutta la schermata',d.sc==='tutta')}</div>`:''}
+<textarea id="cmt" rows="4" placeholder="Scrivi il commento" aria-label="Commento"${ro?' readonly':''}>${esc(d.t)}</textarea>
+${ro?`<p class="tag" style="margin:8px 0 0">${CMKN[d.k]}</p>`:`<div class="chips" role="group" aria-label="Tipo">${CMK.map(([v,n])=>chip('tipo',v,n,d.k===v)).join('')}</div>`}<p class="miss" id="cmerr" role="alert"></p>
+<div class="row">${ro?'':'<button class="btn main" data-d="salva">Salva</button>'}${edit?`<button class="btn" data-d="elimina" data-id="${esc(d.id)}">${cmAsk===d.id?'Conferma':'Elimina'}</button>`:''}</div>`,true);
+}
+/* elenco e invio */
+const cmMine=()=>CM.list.filter(c=>c.mio),cmNew=()=>cmMine().filter(c=>!c.inv);
+function cmLista(){
+cmSel=null;cmBox(null);const by=new Map();CM.list.forEach((c,i)=>{if(!by.has(c.s))by.set(c.s,[]);by.get(c.s).push([c,i+1])});
+const nw=cmNew().length,mn=cmMine().length;
+cmShow(cmHead('Commenti')+(mn?`<label class="field">Il tuo nome<input id="cmnome" value="${esc(CM.nome)}" autocomplete="given-name" maxlength="40"></label><div class="row" style="margin:0"><button class="btn main" data-d="invia">${nw?(nw===1?'Invia 1 commento nuovo':`Invia ${nw} commenti nuovi`):'Invia di nuovo tutti'}</button><button class="btn" data-d="copia">Copia</button></div>`:'')+`<p class="ok" id="cmok" role="status">${esc(cmNote)}</p>`
++(CM.list.length?[...by].map(([s,a])=>`<section><h3>${esc(cmTitle(s))}</h3>${a.map(([c,n])=>`<article class="cmi"><header><b>${n}</b><span>${esc(c.l||'Tutta la schermata')} · ${CMKN[c.k]||''}${c.mio?(c.inv?' · inviato':''):' · '+esc(c.a)}</span></header><p>${esc(c.t)}</p><div class="row" style="margin:0"><button class="btn small" data-d="vai" data-id="${esc(c.id)}">Vai al punto</button>${c.mio?`<button class="btn small" data-d="apri" data-id="${esc(c.id)}">Modifica</button>`:''}<button class="btn small" data-d="elimina" data-id="${esc(c.id)}">${cmAsk===c.id?'Conferma':'Elimina'}</button></div></article>`).join('')}</section>`).join(''):'<div class="empty">Ancora nessun commento.</div>'));
+cmNote='';if(mn)cmPrep();
+}
+const cmB64=u=>{let s='';for(let i=0;i<u.length;i+=8192)s+=String.fromCharCode(...u.subarray(i,i+8192));return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')};
+const cmPipe=(u,T,f)=>new Response(new Blob([u]).stream().pipeThrough(new T(f))).arrayBuffer().then(b=>new Uint8Array(b));
+async function cmEnc(o){const u=new TextEncoder().encode(JSON.stringify(o));if('CompressionStream' in window)try{return 'z'+cmB64(await cmPipe(u,CompressionStream,'deflate-raw'))}catch(e){}return 'j'+cmB64(u)}
+async function cmDec(code){
+const u=Uint8Array.from(atob(code.slice(1).replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));
+const o=JSON.parse(new TextDecoder().decode(code[0]==='z'?await cmPipe(u,DecompressionStream,'deflate-raw'):u));
+const s=(v,n)=>String(v??'').slice(0,n);
+const a=(Array.isArray(o.c)?o.c:[]).slice(0,500).filter(c=>c&&c.id&&c.t).map(c=>({id:s(c.id,40),s:s(c.s,80),l:s(c.l,80),k:CMKN[c.k]?c.k:'cambiare',t:s(c.t,4000),at:s(c.at,30),a:s(o.n,40)||'Senza nome',
+el:c.el&&Array.isArray(c.el.p)?{r:s(c.el.r,20),p:c.el.p.map(Number),g:s(c.el.g,120),x:s(c.el.x,90)}:null}));
+if(!a.length)throw 0;return {n:s(o.n,40)||'Senza nome',c:a};
+}
+async function cmMsg(cs){
+const code=await cmEnc({n:CM.nome,c:cs.map(({id,s,l,k,t,at,el})=>({id,s,l,k,t,at,el}))});
+return `Commenti sull'app Tessuti${CM.nome?' di '+CM.nome:''} (${cs.length})\n\n`+cs.map((c,i)=>`${i+1}. ${cmTitle(c.s)}${c.l?' › «'+c.l+'»':''}\n${CMKN[c.k]}: ${c.t}`).join('\n\n')+`\n\nPer vederli dentro l'app:\n${location.href.split('#')[0]}#commenti=${code}`;
+}
+/* il messaggio si prepara prima: iPhone permette di condividere e copiare solo subito dopo il tocco */
+let cmMsgT='',cmMsgN=0;
+const cmToSend=()=>cmNew().length?cmNew():cmMine();
+async function cmPrep(){const k=++cmMsgN;cmMsgT='';const t=await cmMsg(cmToSend());if(k===cmMsgN)cmMsgT=t}
+async function cmSend(share){
+const cs=cmToSend(),txt=cmMsgT||await cmMsg(cs);let how='';
+if(share&&navigator.share)try{await navigator.share({text:txt});how='Inviati'}catch(e){if(e.name==='AbortError')return}
+if(!how)try{await navigator.clipboard.writeText(txt);how='Copiati: incollali in un messaggio'}catch(e){cmShow(cmHead('Copia il messaggio')+`<textarea rows="10" readonly aria-label="Messaggio">${esc(txt)}</textarea>`);dlg.querySelector('textarea').select();return}
+cs.forEach(c=>c.inv=true);cmSave();cmNote=how;cmLista();
+}
+async function cmOpen(txt){
+const m=String(txt).match(/commenti=([zj][\w-]+)/);if(!m)return false;
+try{cmIn=await cmDec(m[1])}catch(e){return false}
+cmShow(cmHead('Commenti ricevuti')+`<p style="margin:0">${esc(cmIn.n)} ti ha mandato ${cmN(cmIn.c.length)} sull'app.</p><div class="row"><button class="btn main" data-d="importa">Mostrali nell'app</button></div>`);return true;
+}
+const cmHash=()=>{if(!location.hash.startsWith('#commenti='))return;const h=location.hash;history.replaceState(null,'',location.href.split('#')[0]);cmOpen(h).then(ok=>{if(!ok)cmShow(cmHead('Commenti')+'<p style="margin:0">Il link è incompleto. Copia tutto il messaggio e incollalo in Impostazioni, alla voce «Ho ricevuto dei commenti».</p>')})};
+function cmGo(c){
+dlg.close();CM.on=true;cmSave();cmBar();
+const go=()=>{const el=cmHere(c)&&cmFind(c);if(el&&cmVis(el)){el.scrollIntoView({block:'center'});cmBox(el);setTimeout(()=>{if(!dlg.open&&!cmPick)cmBox(null)},2200)}
+else if(c.el||!cmHere(c)){const t=$('toast');undo=null;t.innerHTML='<span>Questo punto ora non è visibile qui</span>';t.hidden=false;clearTimeout(utimer);utimer=setTimeout(hideUndo,4000)}cmPlace()};
+if(c.s!=='*'&&!(cmHere(c)&&(!c.el||cmFind(c)))&&c.s!=='ricevi'){location.hash=c.s;setTimeout(go,120)}else setTimeout(go,30);
+}
+$('gear').addEventListener('click',impostazioni);
+$('cbar').addEventListener('click',e=>{const b=e.target.closest('button')?.dataset.b;if(!b)return;
+if(b==='pick'){cmPick=true;cmBar()}else if(b==='no'){cmPick=false;cmBox(null);cmBar()}
+else if(b==='tutta'){cmPick=false;cmBox(null);cmBar();cmWrite(null)}
+else if(b==='list')cmLista();else if(b==='esci'){CM.on=false;cmSave();cmBar()}});
+const cmAt=e=>{const c=$('cover');c.style.pointerEvents='none';$('cpins').style.visibility='hidden';let el=document.elementFromPoint(e.clientX,e.clientY);c.style.pointerEvents='';$('cpins').style.visibility='';
+if(!el||!cmReg(el))return null;const r=cmReg(el);
+const t=el.closest('button,a,input,textarea,select,summary,label,h1,h2,h3,p,li,video,pre,.lv,.pill,.tag,.box,.empty,.qr,.bar,.prog,.clock,.search,.stats>div,.weeks,.hero,section,article');return t&&t!==r&&r.contains(t)?t:el!==r?el:null};
+$('cover').addEventListener('mousemove',e=>cmBox(cmAt(e)));
+$('cover').addEventListener('click',e=>{const el=cmAt(e);cmPick=false;cmBox(null);cmBar();cmWrite(el)});
+$('cpins').addEventListener('click',e=>{const id=e.target.closest('button')?.dataset.c,c=CM.list.find(c=>c.id===id);if(c)cmWrite(cmFind(c),c)});
+dlg.addEventListener('close',()=>{cmSel=null;cmDraft=null;cmAsk='';cmBox(null)});
+dlg.addEventListener('input',e=>{if(e.target.id==='cmt'&&cmDraft)cmDraft.t=e.target.value;if(e.target.id==='cmnome'){CM.nome=e.target.value.trim();cmSave();cmPrep()}});
+dlg.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset,k=d.d,c=CM.list.find(c=>c.id===d.id);
+if(k!=='elimina')cmAsk='';
+if(k==='chiudi')dlg.close();
+else if(k==='sw'){CM.on=!CM.on;cmSave();cmBar();dlg.close()}
+else if(k==='lista')cmLista();
+else if(k==='incolla')cmOpen($('cmin').value).then(ok=>{if(!ok)$('cmerr').textContent='Qui non trovo commenti. Incolla tutto il messaggio, compreso il link in fondo.'});
+else if(k==='importa'){let n=0;cmIn.c.forEach(x=>{const o=CM.list.find(y=>y.id===x.id);if(o){if(!o.mio)Object.assign(o,x)}else{CM.list.push(x);n++}});CM.on=true;cmSave();cmBar();cmNote=n?'Aggiunti '+cmN(n):'Li avevi già tutti';cmIn=null;cmLista()}
+else if(k==='tipo'){cmDraft.k=d.v;dlg.querySelectorAll('[data-d=tipo]').forEach(x=>x.setAttribute('aria-pressed',x===b))}
+else if(k==='sc'){const D=cmDraft;D.sc=d.v;const el=d.v==='tutta'?null:d.v==='big'?D.big:D.base;D.s=cmScreen(el);if(!el&&D.s==='*')D.s=curV;D.el=el?cmAnchor(el):null;D.l=el?cmLabel(el):'';cmSel=el;cmForm();cmBox(el)}
+else if(k==='salva'){const D=cmDraft;if(!D.t.trim()){$('cmerr').textContent='Scrivi qualcosa prima di salvare.';$('cmt').focus();return}
+const {base,big,sc,...r}=D;r.t=r.t.trim();
+if(r.id){Object.assign(CM.list.find(x=>x.id===r.id),{t:r.t,k:r.k,inv:false})}else CM.list.push({id:Date.now().toString(36)+Math.random().toString(36).slice(2,7),...r,at:new Date().toISOString(),mio:true,inv:false});
+if(!cmSave()){$('cmerr').textContent='Non riesco a salvare: la memoria del telefono è piena.';if(!r.id)CM.list.pop();return}dlg.close();cmBar()}
+else if(k==='elimina'){if(cmAsk!==d.id){cmAsk=d.id;b.textContent='Conferma'}else{const inForm=!!cmDraft;CM.list=CM.list.filter(x=>x.id!==d.id);cmAsk='';cmSave();cmBar();inForm?dlg.close():cmLista()}}
+else if(k==='vai')cmGo(c);
+else if(k==='apri'){dlg.close();cmGo(c);setTimeout(()=>cmWrite(cmHere(c)?cmFind(c):null,c),200)}
+else if(k==='invia')cmSend(true);else if(k==='copia')cmSend(false);
+});
+new MutationObserver(cmPlace).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['class','hidden','open']});
+addEventListener('scroll',cmPlace,{capture:true,passive:true});addEventListener('resize',cmPlace);addEventListener('hashchange',()=>{if(cmPick){cmPick=false;cmBox(null);cmBar()}});
+addEventListener('hashchange',()=>{cmHash();render()});
+render();cmBar();cmHash();
 }
 </script>
 <script>
