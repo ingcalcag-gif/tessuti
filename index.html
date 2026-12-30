@@ -28,7 +28,7 @@ button{cursor:pointer}
 .brand svg{width:30px;height:36px}
 .top h1{font-size:26px}
 
-.tabs{display:grid;grid-template-columns:repeat(5,minmax(0,auto));justify-content:start;gap:2px}
+.tabs{display:grid;grid-template-columns:repeat(4,minmax(0,auto));justify-content:start;gap:2px}
 .tabs a{display:flex;align-items:center;gap:8px;white-space:nowrap;color:#f2d9e5;text-decoration:none;padding:12px 18px;border-radius:12px 12px 0 0;font-weight:600;min-height:48px}
 .tabs svg{position:static;width:22px;height:22px;flex:none}
 .tabs a[aria-current=page]{background:var(--bg);color:var(--ink)}
@@ -229,7 +229,7 @@ aside{position:static}
 }
 @media(max-width:600px){.topin{padding-top:8px}
 body{padding-bottom:calc(72px + env(safe-area-inset-bottom,0px))}
-.tabs{position:fixed;left:0;right:0;bottom:0;z-index:20;grid-template-columns:repeat(5,minmax(0,1fr));background:var(--bg);border-top:1.5px solid var(--line);padding:4px 2px calc(4px + env(safe-area-inset-bottom,0px))}
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:20;grid-template-columns:repeat(4,minmax(0,1fr));background:var(--bg);border-top:1.5px solid var(--line);padding:4px 2px calc(4px + env(safe-area-inset-bottom,0px))}
 .tabs a{flex-direction:column;gap:2px;padding:6px 0;border-radius:10px;color:var(--mute);font-size:13px;letter-spacing:-.01em;min-height:56px;justify-content:center}
 .tabs a[aria-current=page]{background:none;color:var(--silk)}
 @media(max-width:520px){.seg.five{grid-auto-flow:row;grid-template-columns:repeat(3,minmax(0,1fr))}}}
@@ -337,6 +337,16 @@ body.focus{padding-bottom:0!important}
 .crow .edit .in2{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
 .crow .edit textarea,.crow .edit input{padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);font-size:16px;width:100%}
 @media(prefers-reduced-motion:reduce){.bar span{transition:none}}
+/* ---------- figure: gruppi e inserimento ---------- */
+.lhead .btn{flex:none}
+.tools[hidden],.filt[hidden]{display:none}
+.racc{margin-bottom:10px}
+.card .pill{align-self:start}
+.racc button{border:1.5px solid var(--line);background:var(--soft);border-radius:999px;padding:5px 12px;font-size:14px;font-weight:600;min-height:36px}
+.racc button[aria-pressed=true]{background:var(--silk);border-color:var(--silk);color:#fff}
+.nf{max-width:640px}
+.nf small{font-weight:400;color:var(--mute)}
+.nf select{padding:11px 13px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);font-size:16px;min-height:44px;width:100%}
 /* ---------- impostazioni e commenti ---------- */
 .tabs{margin-left:auto}
 .gear{align-self:center;flex:none;width:44px;height:44px;margin:0 -8px 6px 0;display:grid;place-items:center;border:0;background:none;color:#f2d9e5;border-radius:12px}
@@ -480,123 +490,6 @@ s:['Solo con istruttore e dopo il salame consolidato.','Quota bassa e materasso 
 e:['Rilassare il corpo durante la caduta.','Partire con i giri non verificati.'],
 u:'Mani sul tessuto, verifica, discesa controllata.'}
 ];
-const B=[
-{id:'presa',n:'La presa',a:'Grip',l:0,f:'Prese',pre:[],
-p:[['Tessuto chiuso','Raccogli i due lembi insieme in un unico fascio, senza pieghe o incroci.'],['Mani in fila','Una mano sopra l\'altra, a contatto, non distanziate.'],['Pollice avvolto','Il pollice chiude attorno al tessuto, non resta appoggiato sopra.'],['Polso neutro','Il polso resta in linea con l\'avambraccio, senza piegarsi indietro.'],['Stringi e senti','Prima di staccare i piedi, stringi e senti che la presa regge.']],
-s:['Se la presa si apre, scendi subito: la stanchezza delle mani arriva senza preavviso.','Mani asciutte; niente creme prima della lezione.'],
-e:['Mani distanti che tirano in direzioni diverse.','Pollice fuori dalla presa.','Polsi piegati che caricano le articolazioni.'],
-u:'Tutto sul tessuto parte da qui: una presa corretta fa risparmiare forza e rende sicure tutte le figure.'},
-{id:'spalle-attive',n:'Spalle attive',a:'Sospensione attiva',l:0,f:'Postura',pre:['presa'],
-p:[['Appeso','Parti appeso al tessuto con braccia distese.'],['Scapole giù','Porta le scapole verso il basso e un poco indietro, lontano dalle orecchie.'],['Collo lungo','Il collo resta libero e allungato.'],['Corpo compatto','Addominali attivi, costole chiuse, gambe unite.'],['Mantieni','Respira senza perdere la posizione delle spalle.']],
-s:['Le spalle passive (appeso "morto") caricano legamenti e capsula articolare.','Se le spalle salgono verso le orecchie, scendi e riposa.'],
-e:['Spalle alle orecchie.','Inarcare la schiena per compensare.'],
-u:'Protegge le spalle in ogni salita, inversione e posa appesa.'},
-{id:'piede-martello',n:'Piede a martello e punta',a:'Flex e point',l:0,f:'Postura',pre:[],
-p:[['Martello','Tira le dita verso lo stinco: il piede flesso trattiene il tessuto.'],['Punta','Allunga il collo del piede e le dita: linea estetica delle pose.'],['Quando','Piede a martello quando il piede tiene un nodo, punta quando la gamba è libera.'],['Alterna','A terra alterna martello e punta per allenare il controllo.']],
-s:['Un piede che punta mentre tiene il tessuto apre il nodo.'],
-e:['Confondere i due ruoli in una chiave.','Dita contratte invece di piede attivo.'],
-u:'Decide se un foot lock tiene o si scioglie.'},
-{id:'aperto-chiuso',n:'Tessuto aperto e chiuso',a:'Lembi',l:0,f:'Concetti',pre:[],
-p:[['Chiuso','I due lembi usati insieme come uno solo.'],['Aperto','I due lembi separati, uno per mano o per gamba.'],['Riconosci i lembi','Segui ogni lembo con lo sguardo fino all\'aggancio per capire se sono incrociati.'],['Sistema','Se i lembi sono incrociati, scendi e sciogli prima di salire.']],
-s:['Molte figure si sbagliano partendo dal lembo sbagliato: controlla sempre a terra.'],
-e:['Lembi incrociati sopra la testa.','Usare un solo lembo credendo di averli entrambi.'],
-u:'Le istruzioni delle figure dicono sempre se il tessuto è aperto o chiuso.'},
-{id:'avvolgimento-gamba',n:'Avvolgimento della gamba',a:'Wrap',l:0,f:'Avvolgimenti',pre:[],
-p:[['Tessuto esterno','Il tessuto scende all\'esterno della gamba.'],['Sopra il piede','Passa sotto la pianta e sopra il collo del piede.'],['Coda','La coda resta dal lato interno, pronta per la chiave.'],['Controlla','Guarda il percorso del tessuto prima di caricare.']],
-s:['Un giro in meno o nel verso opposto cambia la figura: verifica a vista.'],
-e:['Tessuto all\'interno della gamba.','Avvolgimento sulla caviglia invece che sul collo del piede.'],
-u:'È la base di salita russa e foot lock.'},
-{id:'verifica',n:'Verifica prima di caricare',a:'Regola dei tre passi',l:0,f:'Sicurezza',pre:[],
-p:[['Guarda','Controlla a vista il percorso del tessuto.'],['Prova con le mani','Mantieni la presa e carica il nodo poco alla volta.'],['Carica il peso','Passa il peso sul nodo solo se tiene.'],['Poi lascia','Lascia una mano alla volta, solo alla fine.']],
-s:['Vale per ogni chiave, posa e caduta, anche quelle che conosci bene.'],
-e:['Lasciare le mani per abitudine.','Saltare la verifica quando si è stanchi.'],
-u:'È la regola che previene la maggior parte degli incidenti.'},
-{id:'discesa-mani',n:'Discesa a mani alternate',a:'Discesa controllata',l:0,f:'Salire e scendere',pre:['presa'],
-p:[['Gambe','Se puoi, tieni il tessuto tra le gambe o i piedi per alleggerire le braccia.'],['Una mano sotto','Sposta una mano sotto l\'altra e stringi.'],['L\'altra','Sposta l\'altra mano sotto la prima.'],['Ritmo','Continua senza far scorrere il tessuto nelle mani.']],
-s:['Mai scivolare con le mani: il tessuto brucia la pelle.','Scendi quando la presa è ancora buona, non quando è finita.'],
-e:['Lasciar scorrere il tessuto.','Aspettare troppo prima di scendere.'],
-u:'È l\'uscita di sicurezza di ogni esercizio.'},
-{id:'riscaldamento',n:'Riscaldamento specifico',a:'Warm up',l:0,f:'Preparazione',pre:[],
-p:[['Polsi e mani','Circonduzioni, apri e chiudi le mani, allunga gli avambracci.'],['Spalle','Circonduzioni, scapole su e giù, elastico se disponibile.'],['Colonna','Flessioni ed estensioni lente, torsioni.'],['Anche e gambe','Affondi, slanci controllati, aperture.'],['Attivazione','Qualche sospensione attiva e ginocchia al petto al tessuto.']],
-s:['Almeno 10 o 15 minuti prima di salire.','Il freddo riduce la presa: riscalda di più in inverno.'],
-e:['Salire subito per le figure.','Allungamenti profondi a freddo.'],
-u:'Prepara presa, spalle e anche, le zone più caricate dal tessuto.'}
-];
-const E=[
-{id:'sospensione-attiva',n:'Sospensione attiva',a:'Scapular pull',l:0,f:'Spalle',d:'4 × 10–20 s',w:'Tessuto o sbarra',pre:['spalle-attive'],
-p:[['Appeso','Presa sul tessuto chiuso, braccia distese.'],['Scapole giù','Abbassa le scapole senza piegare le braccia.'],['Tieni','Mantieni respirando.'],['Rilascia piano','Torna giù lentamente e ripeti.']],
-s:['Se senti dolore alla spalla, interrompi.'],
-e:['Piegare i gomiti.','Rilasciare di colpo.'],
-u:'Poi fai versioni ripetute (su e giù) e infine con un braccio alla volta, con i piedi a terra.'},
-{id:'trazioni-tessuto',n:'Trazioni al tessuto',a:'Pull up',l:1,f:'Braccia',d:'3 × 3–6',w:'Tessuto',pre:['sospensione-attiva'],
-p:[['Sospensione attiva','Parti appeso con le scapole giù.'],['Tira','Porta il petto verso le mani con i gomiti verso il basso.'],['In alto','Mento oltre le mani, corpo compatto.'],['Scendi','Torna giù in 3 secondi.']],
-s:['Non iniziare la trazione con le spalle passive.'],
-e:['Slancio con le gambe.','Scendere di colpo.'],
-u:'Comincia dalle negative (solo discesa lenta), poi con l\'aiuto di un piede.'},
-{id:'hollow-body',n:'Hollow body',a:'Barchetta',l:0,f:'Core',d:'3 × 20–30 s',w:'A terra',pre:[],
-p:[['Supino','Sdraiati sulla schiena, braccia sopra la testa.'],['Lombari a terra','Schiaccia la zona lombare contro il pavimento.'],['Solleva','Stacca spalle e gambe tese da terra.'],['Tieni','Mantieni la forma a barchetta respirando.']],
-s:['Se la schiena si stacca da terra, piega le ginocchia o alza le gambe.'],
-e:['Schiena inarcata.','Collo in tensione.'],
-u:'Ginocchia piegate, poi gambe tese, poi braccia sopra la testa e oscillazioni.'},
-{id:'ginocchia-petto',n:'Ginocchia al petto in sospensione',a:'Tuck ups',l:0,f:'Core',d:'3 × 6–10',w:'Tessuto',pre:['sospensione-attiva'],
-p:[['Appeso','Sospensione attiva sul tessuto chiuso.'],['Raccogli','Porta le ginocchia al petto arrotondando il bacino.'],['Pausa','Un secondo in alto.'],['Scendi','Distendi lentamente senza oscillare.']],
-s:['Spalle attive per tutta la serie.'],
-e:['Oscillare per prendere slancio.','Ginocchia solo all\'altezza dell\'anca.'],
-u:'Prepara l\'inversione: poi ginocchia al petto fino a bacino sopra le mani.'},
-{id:'carpiata-sospensione',n:'Carpiata in sospensione',a:'Pike lift',l:1,f:'Core',d:'3 × 4–8',w:'Tessuto',pre:['ginocchia-petto'],
-p:[['Appeso','Sospensione attiva, gambe unite e tese.'],['Gambe su','Solleva le gambe tese fino all\'orizzontale o oltre.'],['Controlla','Tieni il bacino fermo.'],['Scendi','Scendi lentamente.']],
-s:['Solo dopo serie pulite di ginocchia al petto.'],
-e:['Gambe che si piegano.','Spalle che salgono.'],
-u:'Porta i piedi verso le mani: è la base per inversioni a gambe tese.'},
-{id:'plank-scapolare',n:'Plank scapolare',a:'Scapular push up',l:0,f:'Spalle',d:'3 × 10',w:'A terra',pre:[],
-p:[['Plank','Plank sulle mani, corpo in linea.'],['Avvicina','Avvicina le scapole senza piegare i gomiti.'],['Spingi','Spingi il pavimento allontanando le scapole.'],['Ripeti','Movimento lento e controllato.']],
-s:['Polsi riscaldati prima di caricare.'],
-e:['Bacino che cede.','Piegare i gomiti.'],
-u:'Plank su avambracci, poi su una mano, poi con piedi rialzati.'},
-{id:'presa-asciugamano',n:'Presa con asciugamano',a:'Grip trainer',l:0,f:'Presa',d:'3 × 15–30 s',w:'Sbarra o tessuto',pre:['presa'],
-p:[['Prepara','Avvolgi un asciugamano o un lembo di tessuto attorno a una sbarra.'],['Presa','Afferra come sul tessuto, mani una sopra l\'altra.'],['Tieni','Resta appeso con le spalle attive.'],['Scendi','Scendi prima che la presa ceda.']],
-s:['Piedi vicini a terra.'],
-e:['Spalle passive.','Continuare a presa finita.'],
-u:'Aumenta il tempo, poi prova con un braccio aiutato dall\'altro.'}
-
-];
-const SR=[
-{id:'apertura-spalle',n:'Apertura delle spalle',a:'Shoulder stretch',l:0,f:'Flessibilità',d:'2 × 30–45 s',w:'A terra',pre:[],
-p:[['Ginocchia','In ginocchio davanti a una panca o al muro.'],['Mani in appoggio','Gomiti o mani appoggiati, braccia sopra la testa.'],['Petto giù','Lascia scendere il petto verso il pavimento.'],['Respira','Rilassa nel respiro, senza molleggiare.']],
-s:['Solo a muscoli caldi.','Tensione sì, dolore no.'],
-e:['Molleggiare.','Inarcare i lombari invece di aprire le spalle.'],
-u:'Aggiungi un bastone dietro la schiena per le aperture posteriori.'},
-{id:'spaccata-terra',n:'Spaccata a terra',a:'Split',l:0,f:'Flessibilità',d:'2 × 30–60 s per lato',w:'A terra',pre:[],
-p:[['Affondo','Parti in affondo basso, ginocchio dietro a terra.'],['Squadra','Bacino rivolto in avanti.'],['Scivola','Fai scivolare lentamente il piede davanti, aiutandoti con le mani o con dei blocchi.'],['Tieni','Mantieni respirando, poi cambia lato.']],
-s:['Usa blocchi per non forzare.','Sempre dopo il riscaldamento.'],
-e:['Bacino aperto di lato.','Forzare oltre la propria ampiezza.'],
-u:'È la preparazione per la spaccata in doppio foot lock.'},
-{id:'stretch-polsi',n:'Polsi e avambracci',a:'Wrist stretch',l:0,f:'Braccia',d:'2 × 20–30 s per posizione',w:'A terra',pre:[],
-p:[['Quadrupedia','In ginocchio, mani a terra sotto le spalle.'],['Dita verso di te','Gira le mani con le dita verso le ginocchia e porta il peso indietro piano.'],['Dorso a terra','Appoggia il dorso delle mani e ripeti.'],['Scuoti','Scuoti mani e avambracci tra una posizione e l\'altra.']],
-s:['Pressione leggera: i polsi si irritano facilmente.'],
-e:['Caricare tutto il peso di colpo.'],
-u:'Utile prima e dopo il tessuto, quando la presa ha lavorato molto.'},
-{id:'flessori-anca',n:'Flessori dell\'anca',a:'Hip flexor stretch',l:0,f:'Anche',d:'2 × 30–45 s per lato',w:'A terra',pre:[],
-p:[['Affondo','Ginocchio dietro a terra, piede davanti sotto il ginocchio.'],['Bacino in retroversione','Porta il pube verso l\'alto, senza inarcare.'],['Avanza','Sposta il peso in avanti finché senti l\'allungamento davanti all\'anca.'],['Braccio su','Alza il braccio del lato che allunga per aumentare.']],
-s:['Ginocchio a terra su un appoggio morbido.'],
-e:['Inarcare la zona lombare.'],
-u:'Prepara spaccata frontale e linee in arabesque.'},
-{id:'posteriori',n:'Catena posteriore',a:'Pike stretch',l:0,f:'Gambe',d:'2 × 30–60 s',w:'A terra',pre:[],
-p:[['Seduto','Seduto con gambe tese e unite.'],['Schiena lunga','Allunga la colonna prima di piegarti.'],['Dalle anche','Piegati in avanti partendo dalle anche, non dalla schiena.'],['Respira','Ad ogni espirazione scendi un poco.']],
-s:['Ginocchia leggermente piegate se tira dietro il ginocchio.'],
-e:['Curvare la schiena per arrivare ai piedi.'],
-u:'Serve per carpiate e inversioni a gambe tese.'},
-{id:'divaricata',n:'Divaricata frontale',a:'Pancake',l:1,f:'Gambe',d:'2 × 45–60 s',w:'A terra',pre:['posteriori'],
-p:[['Gambe aperte','Seduto a gambe divaricate, ginocchia e punte verso l\'alto.'],['Bacino avanti','Ruota il bacino in avanti, schiena lunga.'],['Scendi','Porta il petto verso il pavimento con le mani avanti.'],['Tieni','Mantieni senza molleggiare.']],
-s:['Usa un cuscino sotto il bacino se la schiena si curva.'],
-e:['Ginocchia che ruotano verso l\'interno.'],
-u:'Base per inversioni a gambe divaricate e spaccata laterale.'},
-{id:'dorsali',n:'Dorsali e fianchi',a:'Side stretch',l:0,f:'Busto',d:'2 × 30 s per lato',w:'A terra o al tessuto',pre:[],
-p:[['In piedi','Piedi alla larghezza delle anche.'],['Braccio su','Alza un braccio sopra la testa.'],['Allunga di lato','Inclina il busto verso il lato opposto senza ruotare.'],['Al tessuto','In alternativa tieni il tessuto con una mano e lascia allontanare il bacino.']],
-s:['Movimento lento, senza rimbalzi.'],
-e:['Ruotare il busto invece di allungare il fianco.'],
-u:'Libera le spalle dopo salite e trazioni.'}
-];
 const TR=[
 {id:'tr-salita-foot-lock',n:'Dalla salita russa al foot lock',l:0,ds:'Dal gradino della salita chiudi direttamente la chiave sul piede di lavoro.'},
 {id:'tr-cambio-piede',n:'Cambio di piede in foot lock',l:0,ds:'Sciogli una chiave e richiudila sull\'altro piede tenendo le mani alte.'},
@@ -605,10 +498,12 @@ const TR=[
 {id:'tr-inversione-hip-key',n:'Da inversione in aria a hip key',l:1,ds:'Dall\'inversione porta la gamba davanti e aggancia l\'anca.'},
 {id:'tr-hip-key-inversione',n:'Uscita da hip key in inversione',l:1,ds:'Riprendi con le mani, sgancia l\'anca e torna a gambe divaricate.'}
 ];
-const COL={figure:{t:'Figure',it:F,b3:'Come uscire',ph:'Cerca una figura'},fondamentali:{t:'Fondamentali',it:B,b3:'Perché conta',ph:'Cerca un fondamentale'},esercizi:{t:'Esercizi',it:E,b3:'Come progredire',ph:'Cerca un esercizio'},stretching:{t:'Stretching',it:SR,b3:'A cosa serve',ph:'Cerca uno stretching'}};
+const COL={figure:{t:'Figure',it:F,b3:'Come uscire',ph:'Cerca una figura'}};
+const GR=['Salite','Figure principianti','Figure intermedie','Figure avanzate'];
+const grp=x=>x.f==='Salite'?0:x.l+1;
 for(const k in COL)COL[k].it.forEach(x=>x.c=k);
 TR.forEach(x=>x.c='transizioni');
-const ALL=[...F,...B,...E,...SR];
+const ALL=F;
 const byId=Object.fromEntries([...ALL,...TR].map(x=>[x.id,x]));
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const pad=n=>String(n).padStart(2,'0');
@@ -616,20 +511,12 @@ const ymd=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
 const today=()=>ymd(new Date());
 const daysAgo=n=>{const d=new Date();d.setDate(d.getDate()-n);return ymd(d)};
 const fmtD=s=>new Date(s+'T00:00').toLocaleDateString('it-IT',{weekday:'short',day:'numeric',month:'short'});
-const FASI=[{k:'risc',t:'Riscaldamento',src:['fondamentali','esercizi','stretching']},{k:'fond',t:'Fondamentali',src:['fondamentali']},{k:'fig',t:'Figure',src:['figure']},{k:'trans',t:'Transizioni',src:['transizioni']},{k:'cond',t:'Condizionamento',src:['esercizi']},{k:'stretch',t:'Stretching',src:['stretching']}];
-const emptyF=()=>Object.fromEntries(FASI.map(f=>[f.k,{min:0,items:[],nota:''}]));
-const PERC=[
-{l:0,n:'Primi passi',ds:'Le basi per salire, stare in sicurezza e chiudere le prime chiavi.',ids:['riscaldamento','presa','spalle-attive','aperto-chiuso','sospensione-attiva','hollow-body','avvolgimento-gamba','salita-russa','verifica','discesa-mani','piede-martello','foot-lock','ginocchia-petto','inversione-terra','doppio-foot-lock','arabesque','croce']},
-{l:1,n:'Consolidare',ds:'Forza per le inversioni in aria, chiavi d\'anca e pose di flessibilità.',ids:['trazioni-tessuto','carpiata-sospensione','plank-scapolare','posteriori','divaricata','inversione-aria','hip-key','flessori-anca','spaccata-terra','spaccata-foot-lock']},
-{l:2,n:'Cadute',ds:'Da affrontare con l\'istruttore, quando chiavi e inversioni sono automatiche.',ids:['salame','caduta-stella']}];
 const MS=[['iniziare','Da iniziare'],['corso','In corso'],['acquisita','Acquisita']];
 const MSN=Object.fromEntries(MS);
 const IC={lib:'<path d="M5 4h4v16H5zM10 4h4v16h-4z"/><path d="M15.5 5.2l3.8-1 3.2 15.6-3.8 1z"/>',me:'<circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/>',all:'<path d="M12 3v3M12 18v3M4 12h3M17 12h3"/><circle cx="12" cy="12" r="5"/>',cor:'<path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/>',ins:'<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/>'};
-const GROUPS=[['Mio spazio','me',[['oggi','Oggi'],['mio','Elementi'],['miei-percorsi','Percorsi'],['ripasso','Ripasso']]],['Libreria','lib',[['libreria','Libreria'],['figure','Figure'],['fondamentali','Fondamentali'],['esercizi','Esercizi'],['stretching','Stretching'],['percorsi','Percorsi']]],['Allenati','all',[['allenamento','Allenamento'],['diario','Diario'],['seduta','Seduta']]],['Coreografie','cor',[['coreografie','Coreografie']]],['Insegna','ins',[['lezioni','Schede lezione'],['piano','Piano di studio'],['condividi','Condividi']]]];
-const HIDDEN=['seduta','condividi','figure','fondamentali','esercizi','stretching','percorsi'];
+const GROUPS=[['Mio spazio','me',[['oggi','Oggi'],['mio','Le mie figure'],['ripasso','Ripasso']]],['Libreria','lib',[['figure','Figure'],['nuova-figura','Nuova figura']]],['Coreografie','cor',[['coreografie','Coreografie']]],['Insegna','ins',[['piano','Piano di studio'],['condividi','Condividi']]]];
+const HIDDEN=['condividi','nuova-figura'];
 const VIEWS=GROUPS.flatMap(g=>g[2].map(v=>v[0]));
-const sampleLez=()=>({id:'l1',nome:'Principianti 1: salita e foot lock',obiettivo:'Salire in sicurezza e chiudere il primo foot lock.',corsi:'Principianti lunedì, Principianti giovedì',fasi:{risc:{min:15,items:['riscaldamento','stretch-polsi','sospensione-attiva'],nota:'Insistere su spalle attive'},fond:{min:10,items:['presa','avvolgimento-gamba'],nota:''},fig:{min:20,items:['salita-russa','foot-lock'],nota:'A coppie, uno prova e uno osserva'},trans:{min:5,items:['tr-posa-discesa'],nota:''},cond:{min:5,items:['ginocchia-petto'],nota:''},stretch:{min:5,items:['apertura-spalle','posteriori'],nota:''}}});
-const mk=(st,d,nota)=>({st,add:daysAgo(d),nota:nota||'',...(st==='acquisita'?{acq:daysAgo(Math.max(0,d-12))}:{})});
 let S={
 mine:{},check:{},seguiti:[],
 piano:{nome:'',nota:'',ids:[]},passi:true,last:{},
@@ -639,9 +526,21 @@ diario:[],
 gopt:{min:60,focus:'equilibrato'},dform:{items:[],en:3},rip:{},rmode:'elenco',vid:{},sess:null,
 piani:[]};
 try{const r=JSON.parse(localStorage.getItem('tessuti.v3')||'null');if(r)S=Object.assign(S,r)}catch(e){}
+/* figure inserite da chi usa l'app: S.figs {id,n,a,g,p,s,e,u}; il testo viene ripulito perché finisce nelle schede */
+const FIDRE=/^mia-[a-z0-9]{4,24}$/;
+const fclean=(t,n)=>String(t??'').replace(/</g,'‹').replace(/>/g,'›').replace(/"/g,'”').replace(/[ \t]+/g,' ').trim().slice(0,n);
+const flines=(t,n)=>String(t??'').split('\n').map(x=>fclean(x,n)).filter(Boolean).slice(0,30);
+const mkFig=o=>{const g=Math.min(3,Math.max(0,+o.g||0));return {id:o.id,mia:true,n:fclean(o.n,80),a:fclean(o.a,80),l:g?g-1:0,f:g?'':'Salite',c:'figure',pre:[],p:flines(o.p,400).map(t=>{const i=t.indexOf(':');return i>0&&i<60?[t.slice(0,i).trim(),t.slice(i+1).trim()]:[t,'']}),s:flines(o.s,400),e:flines(o.e,400),u:fclean(o.u,600)}};
+const figOk=o=>o&&FIDRE.test(o.id)&&fclean(o.n,80)&&flines(o.p,400).length>0;
+const setFig=o=>{const x=mkFig(o),i=F.findIndex(y=>y.id===x.id);i<0?F.push(x):F[i]=x;byId[x.id]=x;F.sort((a,b)=>grp(a)-grp(b))};
+S.figs=(S.figs||[]).filter(figOk);S.figs.forEach(setFig);F.sort((a,b)=>grp(a)-grp(b));
+/* ciò che riguarda le librerie tolte (30/12/2026) si mette da parte, non si cancella */
+{const A=S.arch=S.arch||{};for(const k of ['mine','check','rip','vid']){for(const id in S[k])if(!byId[id]){(A[k]=A[k]||{})[id]=S[k][id];delete S[k][id]}}
+const no=S.piano.ids.filter(i=>!byId[i]);if(no.length){A.piano=[...new Set([...(A.piano||[]),...no])];S.piano.ids=S.piano.ids.filter(i=>byId[i])}
+if(S.piani.some(p=>p.ids.some(i=>!byId[i]))){A.piani=[...(A.piani||[]),...S.piani.filter(p=>p.ids.some(i=>!byId[i])).map(p=>({...p}))];S.piani=S.piani.map(p=>({...p,ids:p.ids.filter(i=>byId[i])})).filter(p=>p.ids.length)}}
 S.rmode='elenco';
 const save=()=>{try{localStorage.setItem('tessuti.v3',JSON.stringify(S))}catch(e){}};
-let flv=-1,mty='tutti',mst='tutti',rty='tutti',rst='tutti',plv=0,delAsk='',msg='',fopen=false,ladding='',dopen=false,curV='oggi',rq=null,rshow=false,rres=[0,0],rpiano=null,cedit=-1,undo=null,utimer=0,tick=0,wlock=null,lastSaved=null;
+let mst='tutti',rst='tutti',gsel=-1,delAsk='',msg='',fopen=false,curV='oggi',rq=null,rshow=false,rpiano=null,cedit=-1,undo=null,utimer=0;
 const $=id=>document.getElementById(id);
 const isMine=id=>!!S.mine[id];
 const dots=l=>`<span class="lv" title="${LV[l]}">${[0,1,2].map(i=>`<i class="${i<=l?'on':''}"></i>`).join('')}<span>${LV[l]}</span></span>`;
@@ -659,152 +558,101 @@ const fracH=(n,d)=>`<span class="frac">${n} di ${d}<i><span style="width:${n/d*1
 const subLine=id=>{const m=S.mine[id],x=byId[id];if(m.st==='acquisita')return m.acq?'acquisita il '+fmtD(m.acq):'acquisita';const k=nextStep(id);if(!prog(id))return `${x.p.length} passaggi da iniziare`;return k===null?'tutti i passaggi fatti':`al passaggio ${k+1} · ${x.p[k][0]}`};
 function addMine(id){if(!S.mine[id])S.mine[id]={st:'iniziare',add:today(),nota:''}}
 /* ---------- liste (libreria e mio spazio) ---------- */
+const facts=x=>[x.a,x.f].filter(Boolean).map(t=>`<span>${t}</span>`).join('');
 function filters(){
-const n=(curV==='mio'?(mty!=='tutti')+(mst!=='tutti'):0)+(flv>=0);
-$('fbtn').textContent=n?`Filtri (${n})`:'Filtri';$('fbtn').setAttribute('aria-expanded',fopen);$('filt').hidden=!fopen;
-$('filt').innerHTML=(curV==='mio'?'<b>Tipo</b>'+chipRow('mty',[['tutti','Tutti'],...Object.keys(COL).map(k=>[k,COL[k].t])],mty)+'<b>Stato</b>'+chipRow('mst',[['tutti','Tutti'],...MS],mst):'')+'<b>Livello</b>'+chipRow('lv',[[-1,'Tutti'],...LV.map((n,i)=>[i,n])],flv);
+const lib=curV!=='mio',n=mst!=='tutti'?1:0;$('fbtn').parentElement.hidden=lib;$('filt').hidden=lib||!fopen;if(lib)return;
+$('fbtn').textContent=n?`Filtri (${n})`:'Filtri';$('fbtn').setAttribute('aria-expanded',fopen);
+$('filt').innerHTML='<b>Stato</b>'+chipRow('mst',[['tutti','Tutti'],...MS],mst);
 }
 function list(cur){
-const q=$('q').value.trim().toLowerCase();const ok=x=>(flv<0||x.l===flv)&&(!q||(x.n+' '+x.a+' '+x.f).toLowerCase().includes(q));
+const q=$('q').value.trim().toLowerCase();const ok=x=>!q||(x.n+' '+x.a+' '+x.f+' '+GR[grp(x)]).toLowerCase().includes(q);
 if(curV==='mio'){
-const xs=ALL.filter(x=>isMine(x.id)&&ok(x)&&(mty==='tutti'||x.c===mty)&&(mst==='tutti'||S.mine[x.id].st===mst));
-if(!Object.keys(S.mine).length){$('list').innerHTML='<div class="empty">Il tuo spazio è vuoto. Apri la <a href="#libreria">Libreria</a> e aggiungi figure, fondamentali, esercizi o stretching.</div>';return}
-$('list').innerHTML=MS.map(([st,n])=>{const g=xs.filter(x=>S.mine[x.id].st===st);return g.length?`<h3 class="lh">${n} <span>${g.length}</span></h3>`+g.map(x=>`<a class="card" href="#mio-${x.id}" aria-current="${x.id===cur}"><b>${x.n} <span class="tag">${COL[x.c].t}</span></b>${st==='acquisita'?OKC:fracH(prog(x.id),x.p.length)}<small>${subLine(x.id)}${S.mine[x.id].nota?' · con note':''}</small></a>`).join(''):''}).join('')||'<div class="empty">Nessun elemento con questi filtri.</div>';
+const xs=ALL.filter(x=>isMine(x.id)&&ok(x)&&(mst==='tutti'||S.mine[x.id].st===mst));
+if(!Object.keys(S.mine).length){$('list').innerHTML='<div class="empty">Il tuo spazio è vuoto. Apri la <a href="#figure">Libreria</a> e aggiungi le figure che ti interessano.</div>';return}
+$('list').innerHTML=MS.map(([st,n])=>{const g=xs.filter(x=>S.mine[x.id].st===st);return g.length?`<h3 class="lh">${n} <span>${g.length}</span></h3>`+g.map(x=>`<a class="card" href="#mio-${x.id}" aria-current="${x.id===cur}"><b>${x.n}</b>${st==='acquisita'?OKC:fracH(prog(x.id),x.p.length)}<small>${subLine(x.id)}${S.mine[x.id].nota?' · con note':''}</small></a>`).join(''):''}).join('')||'<div class="empty">Nessuna figura con questi filtri.</div>';
 return}
-const xs=COL[curV].it.filter(ok);
-$('list').innerHTML=xs.length?xs.map(x=>`<a class="card" href="#${x.id}" aria-current="${x.id===cur}"><b>${x.n}</b>${dots(x.l)}<small>${x.a} · ${x.f}${x.d?' · '+x.d:''}</small>${isMine(x.id)?'<span class="pill in">Nel mio spazio</span>':'<span></span>'}</a>`).join(''):'<div class="empty">Nessun risultato.</div>';
+const xs=F.filter(x=>ok(x)&&(gsel<0||grp(x)===gsel));
+$('list').innerHTML=GR.map((n,i)=>{const g=xs.filter(x=>grp(x)===i);if(!g.length)return gsel===i&&!q?'<div class="empty">Ancora nessuna figura in questo gruppo.</div>':'';return `<h3 class="lh">${n} <span>${g.length}</span></h3>`+g.map(x=>`<a class="card" href="#${x.id}" aria-current="${x.id===cur}"><b>${x.n}</b>${isMine(x.id)?'<span class="pill in">Nel mio spazio</span>':'<span></span>'}<small>${[x.a,x.f==='Salite'?'':x.f,x.mia?'inserita':''].filter(Boolean).join(' · ')}</small></a>`).join('')}).join('')||'<div class="empty">Nessun risultato.</div>';
 }
-const meta=x=>`<div class="meta">${dots(x.l)}<span>${x.a}</span><span>${x.f}</span>${x.d?`<b class="dose">${x.d}</b><span>${x.w}</span>`:''}</div>`;
-const boxes=x=>`<div class="box safe"><h3>Sicurezza</h3><ul>${x.s.map(t=>`<li>${t}</li>`).join('')}</ul></div><div class="box"><h3>Errori comuni</h3><ul>${x.e.map(t=>`<li>${t}</li>`).join('')}</ul></div><div class="box"><h3>${COL[x.c].b3}</h3>${x.u}</div>`;
+const meta=x=>`<div class="meta">${dots(x.l)}${facts(x)}</div>`;
+const ul=a=>`<ul>${a.map(t=>`<li>${t}</li>`).join('')}</ul>`;
+const boxes=x=>(x.s.length?`<div class="box safe"><h3>Sicurezza</h3>${ul(x.s)}</div>`:'')+(x.e.length?`<div class="box"><h3>Errori comuni</h3>${ul(x.e)}</div>`:'')+(x.u?`<div class="box"><h3>${COL[x.c].b3}</h3>${x.u}</div>`:'');
 function libDetail(x){
 const C=COL[x.c],i=C.it.indexOf(x),pv=C.it[i-1],nx=C.it[i+1];const m=isMine(x.id);
 return `<button class="back" data-go>‹ ${C.t}</button>
 <div class="dh"><div><h2>${x.n}</h2>${meta(x)}${x.pre.length?`<p class="pre">Prima conviene saper fare: ${x.pre.map(p=>`<a href="#${p}">${byId[p].n}</a>`).join(', ')}</p>`:''}</div>
-<div class="status">${m?`<a class="btn ok-b" href="#mio-${x.id}">Nel mio spazio ›</a>`:`<button class="btn main" data-addm="${x.id}">+ Aggiungi al mio spazio</button>`}</div></div>
+<div class="status">${m?`<a class="btn ok-b" href="#mio-${x.id}">Nel mio spazio ›</a>`:`<button class="btn main" data-addm="${x.id}">+ Aggiungi al mio spazio</button>`}${x.mia?`<a class="btn" href="#modifica-${x.id}">Modifica</a><button class="btn" data-fdel="${x.id}">${delAsk==='f'?'Conferma: elimina':'Elimina'}</button>`:''}</div></div>
 <div class="cols"><section><h3 class="h3">Passaggi</h3><ol class="steps ro">${x.p.map((s,k)=>`<li class="step"><span class="n">${k+1}</span><span><em>${s[0]}</em>${s[1]}</span></li>`).join('')}</ol></section>
 <section>${boxes(x)}</section></div>
 <div class="nav2">${pv?`<a class="btn" href="#${pv.id}">‹ ${pv.n}</a>`:'<span></span>'}${nx?`<a class="btn" href="#${nx.id}">${nx.n} ›</a>`:''}</div>`;
 }
 function myDetail(x){
 const m=S.mine[x.id],ck=m.st==='acquisita'?x.p.map(()=>true):(S.check[x.id]||[]),done=prog(x.id);
-const perc=PERC.filter(p=>S.seguiti.includes(p.l)&&p.ids.includes(x.id));
-return `<button class="back" data-go>‹ Elementi</button>
-<div class="dh"><div><h2>${x.n}</h2>${meta(x)}<p class="pre">${COL[x.c].t} · nel tuo spazio dal ${fmtD(m.add)}${perc.map(p=>` · <a href="#miei-percorsi">${p.n}, tappa ${p.ids.indexOf(x.id)+1}</a>`).join('')}</p></div></div>
+return `<button class="back" data-go>‹ Le mie figure</button>
+<div class="dh"><div><h2>${x.n}</h2>${meta(x)}<p class="pre">${GR[grp(x)]} · nel tuo spazio dal ${fmtD(m.add)}</p></div></div>
 <div class="seg st3">${MS.map(([k,n])=>`<button data-ms="${k}" aria-pressed="${m.st===k}">${n}</button>`).join('')}</div>
 <div class="cols"><section><div class="prog"><h3 class="h3">Passaggi</h3><div class="bar"><span style="width:${done/x.p.length*100}%"></span></div><b>${done} di ${x.p.length}</b></div>
 <ol class="steps">${x.p.map((s,k)=>`<li><button class="step" data-k="${k}" aria-pressed="${!!ck[k]}"><span class="n">${k+1}</span><span><em>${s[0]}</em>${s[1]}</span></button></li>`).join('')}</ol>
 ${done===x.p.length&&m.st!=='acquisita'?'<div class="allok"><b>Tutti i passaggi fatti.</b><button class="btn main" data-ms="acquisita">Segna come acquisita</button></div>':''}
 ${done&&m.st!=='acquisita'?'<button class="btn small" data-reset style="margin-top:10px">Azzera i passaggi</button>':''}</section>
 <section>${vidBox(x.id)}<label class="field">Le mie note<textarea id="mnote" rows="4" placeholder="Correzioni dell'istruttore, sensazioni, cosa ripassare">${esc(m.nota)}</textarea></label>
-<div class="box safe"><h3>Sicurezza</h3><ul>${x.s.map(t=>`<li>${t}</li>`).join('')}</ul></div>
-<details class="more"><summary>Errori comuni e ${COL[x.c].b3.toLowerCase()}</summary><div class="box"><ul>${x.e.map(t=>`<li>${t}</li>`).join('')}</ul></div><div class="box">${x.u}</div></details>
+${x.s.length?`<div class="box safe"><h3>Sicurezza</h3>${ul(x.s)}</div>`:''}
+${x.e.length||x.u?`<details class="more"><summary>${[x.e.length?'Errori comuni':'',x.u?'come uscire':''].filter(Boolean).join(' e ').replace(/^./,c=>c.toUpperCase())}</summary>${x.e.length?`<div class="box">${ul(x.e)}</div>`:''}${x.u?`<div class="box">${x.u}</div>`:''}</details>`:''}
 <div class="row" style="margin-top:12px"><a class="btn" href="#${x.id}">Scheda in libreria</a><button class="btn" data-rmm="${x.id}">${delAsk==='m'?'Conferma: togli':'Togli dal mio spazio'}</button></div></section></div>`;
 }
-/* ---------- percorsi ---------- */
-const route=(P,personal)=>{const next=personal&&P.ids.find(i=>S.mine[i]?.st!=='acquisita');return `<ol class="route">${P.ids.map((id,i)=>{const x=byId[id];const st=S.mine[id]?.st;const done=personal&&st==='acquisita';return `<li class="${done?'done':''}${personal&&id===next?' next':''}"><span class="n">${i+1}</span><div><a href="#${personal&&isMine(id)?'mio-':''}${id}">${x.n}</a><span class="tag">${COL[x.c].t}</span></div>${personal&&st?`<span class="pill ${st}">${MSN[st]}</span>`:''}</li>`}).join('')}</ol>`};
-function percorsi(){
-const P=PERC[plv];const seg=S.seguiti.includes(P.l);
-return sec('Percorsi','L\'ordine consigliato per imparare, livello per livello.',chipRow('plv',PERC.map((p,i)=>[i,LV[p.l]]),plv))+
-`<div class="plan"><section><h3 class="h3 big">${P.n}</h3><p class="pre">${P.ds} ${P.ids.length} tappe.</p>${route(P,false)}</section>
-<section class="out"><div class="box safe"><h3>${seg?'Stai seguendo questo percorso':'Segui questo percorso'}</h3>${seg?'Trovi tappe e progressi nel tuo spazio.':'Tutte le tappe vengono aggiunte al tuo spazio, nell\'ordine giusto.'}<div class="row" style="margin-top:12px">${seg?'<a class="btn main" href="#miei-percorsi">I miei percorsi</a>':`<button class="btn main" data-segui="${P.l}">Segui il percorso</button>`}</div></div></section></div>`;
+/* ---------- inserire una figura ---------- */
+let fedit='';
+const fdraft=()=>{if(fedit)return S.figs.find(f=>f.id===fedit)||{};return S.fdraft||{}};
+function nuovaFigura(){
+const d=fdraft(),t=k=>esc(d[k]||'');
+return `<div class="lhead"><a href="#${fedit||'figure'}">‹ ${fedit?esc(d.n):'Figure'}</a></div>`+sec(fedit?'Modifica figura':'Nuova figura')+`<form class="nf" id="nf" autocomplete="off">
+<label class="field">Nome<input id="fn" maxlength="80" value="${t('n')}"></label>
+<label class="field">Dove va<select id="fg">${GR.map((n,i)=>`<option value="${i}" ${+(d.g??Math.max(gsel,0))===i?'selected':''}>${n}</option>`).join('')}</select></label>
+<label class="field">Altro nome <small>facoltativo</small><input id="fa" maxlength="80" value="${t('a')}"></label>
+<label class="field">Passaggi <small>uno per riga</small><textarea id="fp" rows="7" placeholder="Mani alte: afferra il tessuto sopra la testa&#10;Ginocchia su: porta le ginocchia al petto">${t('p')}</textarea></label>
+<label class="field">Sicurezza <small>facoltativo, un punto per riga</small><textarea id="fs" rows="3">${t('s')}</textarea></label>
+<label class="field">Errori comuni <small>facoltativo, uno per riga</small><textarea id="fe" rows="3">${t('e')}</textarea></label>
+<label class="field">Come uscire <small>facoltativo</small><textarea id="fu" rows="2">${t('u')}</textarea></label>
+<p class="miss" id="ferr" role="alert"></p>
+<div class="row"><button class="btn main" type="submit">Salva la figura</button><a class="btn" href="#${fedit||'figure'}">Annulla</a></div></form>`;
 }
-function mieiPercorsi(){
-if(!S.seguiti.length)return sec('I miei percorsi')+'<div class="empty">Non segui ancora nessun percorso. Scegline uno in <a href="#percorsi">Libreria, Percorsi</a>.</div>';
-return sec('I miei percorsi')+S.seguiti.map(l=>PERC.find(p=>p.l===l)).map(P=>{const done=P.ids.filter(i=>S.mine[i]?.st==='acquisita').length;const next=P.ids.find(i=>S.mine[i]?.st!=='acquisita');
-return `<div class="plan pblock"><section><h3 class="h3 big">${P.n}</h3><div class="prog"><div class="bar"><span style="width:${done/P.ids.length*100}%"></span></div><b>${done} di ${P.ids.length}</b></div>${route(P,true)}</section>
-<section class="out">${next?`<div class="box safe"><h3>Prossima tappa</h3><p class="nx">${byId[next].n}</p>${byId[next].pre.length?'Prima ripassa: '+byId[next].pre.map(p=>byId[p].n).join(', ')+'.':''}<div class="row" style="margin-top:12px"><a class="btn main" href="#mio-${next}">Apri</a></div></div>`:'<div class="box"><h3>Percorso completato</h3></div>'}
-<button class="btn small" data-lascia="${P.l}">${delAsk==='p'+P.l?'Conferma':'Smetti di seguire'}</button></section></div>`}).join('');
+const fread=()=>({n:$('fn').value,g:+$('fg').value,a:$('fa').value,p:$('fp').value,s:$('fs').value,e:$('fe').value,u:$('fu').value});
+function fsave(){
+const o={id:fedit||'mia-'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),...fread()};
+if(!o.n.trim()||!flines(o.p,400).length){$('ferr').textContent=o.n.trim()?'Scrivi almeno un passaggio.':'Scrivi il nome della figura.';$(o.n.trim()?'fp':'fn').focus();return}
+if(!o.n.trim()||!figOk(o)){$('ferr').textContent='Controlla il nome e i passaggi.';return}
+const i=S.figs.findIndex(f=>f.id===o.id);i<0?S.figs.push(o):S.figs[i]=o;
+if(S.check[o.id])S.check[o.id]=S.check[o.id].slice(0,flines(o.p,400).length);
+if(!fedit)delete S.fdraft;setFig(o);gsel=-1;$('q').value='';save();location.hash=o.id;
+}
+function fdelete(id){
+const x=byId[id];S.coreo.forEach(c=>c.items.forEach(it=>{if(it.fig===id){delete it.fig;it.txt=x.n}}));
+S.piano.ids=S.piano.ids.filter(i=>i!==id);S.piani.forEach(p=>p.ids=p.ids.filter(i=>i!==id));S.piani=S.piani.filter(p=>p.ids.length);
+for(const k of ['mine','check','rip'])delete S[k][id];if(S.vid[id]){delete S.vid[id];vop('readwrite',st=>st.delete(id)).catch(()=>{})}
+S.figs=S.figs.filter(f=>f.id!==id);F.splice(F.indexOf(x),1);delete byId[id];for(const k in S.last)if(S.last[k]===id)delete S.last[k];
+save();location.hash='figure';
 }
 /* ---------- ripasso ---------- */
-const RIPV=()=>Object.keys(S.mine).length?'Qui ripassi gli elementi del tuo spazio che stai imparando o che hai acquisito. Quando inizi a lavorare su un elemento, segnalo <b>In corso</b> nel <a href="#mio">Mio spazio</a>.':'Qui ripassi gli elementi del tuo spazio che stai imparando o che hai acquisito. Aggiungili dalla <a href="#libreria">Libreria</a>.';
+const RIPV=()=>Object.keys(S.mine).length?'Qui ripassi le figure del tuo spazio che stai imparando o che hai acquisito. Quando inizi a lavorare su una figura, segnala <b>In corso</b> nel <a href="#mio">Mio spazio</a>.':'Qui ripassi le figure del tuo spazio che stai imparando o che hai acquisito. Aggiungile dalla <a href="#figure">Libreria</a>.';
 function ripElenco(){
-const xs=ALL.filter(x=>inRip(x.id)&&(rty==='tutti'||x.c===rty)&&(rst==='tutti'||S.mine[x.id].st===rst));
-return `<details class="more" ${rty!=='tutti'||rst!=='tutti'?'open':''}><summary>Filtri</summary>${chipRow('rty',[['tutti','Tutti'],...Object.keys(COL).map(k=>[k,COL[k].t])],rty)}${chipRow('rst',[['tutti','Tutti'],['corso','In corso'],['acquisita','Acquisite']],rst)}</details>
-<div class="rv">${xs.length?xs.map(x=>`<article class="rc"><header><h3><a href="#mio-${x.id}">${x.n}</a></h3>${stPill(x.id)}</header>${x.d?`<span class="tag">${x.d} · ${x.w}</span>`:''}<ol>${x.p.map(s=>`<li>${s[0]}</li>`).join('')}</ol><p>${x.s[0]}</p>${S.mine[x.id].nota?`<p class="mn">${esc(S.mine[x.id].nota)}</p>`:''}</article>`).join(''):`<div class="empty">${ALL.some(x=>inRip(x.id))?'Niente da ripassare con questi filtri.':RIPV()}</div>`}</div>`;
+const xs=ALL.filter(x=>inRip(x.id)&&(rst==='tutti'||S.mine[x.id].st===rst));
+return `<details class="more" ${rst!=='tutti'?'open':''}><summary>Filtri</summary>${chipRow('rst',[['tutti','Tutti'],['corso','In corso'],['acquisita','Acquisite']],rst)}</details>
+<div class="rv">${xs.length?xs.map(x=>`<article class="rc"><header><h3><a href="#mio-${x.id}">${x.n}</a></h3>${stPill(x.id)}</header><ol>${x.p.map(s=>`<li>${s[0]}</li>`).join('')}</ol>${x.s[0]?`<p>${x.s[0]}</p>`:''}${S.mine[x.id].nota?`<p class="mn">${esc(S.mine[x.id].nota)}</p>`:''}</article>`).join(''):`<div class="empty">${ALL.some(x=>inRip(x.id))?'Niente da ripassare con questi filtri.':RIPV()}</div>`}</div>`;
 }
-/* ---------- allenamento ---------- */
-const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
-const W8={corso:3,iniziare:2,acquisita:1};
-const LVG=()=>S.gopt.lv??Math.max(0,...ALL.filter(x=>isMine(x.id)).map(x=>x.l));
-const pool=(arr,n,pref)=>{const m=arr.filter(x=>isMine(x.id)&&x.l<=LVG()).map(x=>({x,w:(pref?W8[S.mine[x.id].st]:1)+Math.random()*2})).sort((a,b)=>b.w-a.w).map(o=>o.x);let r=m.slice(0,n);if(r.length<n){const lv=LVG();r=r.concat(shuf(arr.filter(x=>!isMine(x.id)&&x.l<=lv)).slice(0,n-r.length))}return r.map(x=>x.id)};
-function genera(){
-const o=S.gopt,fo=o.focus;const lv=LVG();
-const W={risc:15,fond:10,fig:35,trans:8,cond:17,stretch:15};
-if(fo==='forza'){W.cond+=12;W.fig-=12}if(fo==='flessibilita'){W.stretch+=15;W.fig-=10;W.cond-=5}if(fo==='figure'){W.fig+=12;W.cond-=7;W.fond-=5}
-const f=emptyF();
-f.risc.items=['riscaldamento','stretch-polsi',...pool(E.filter(x=>['Spalle','Presa'].includes(x.f)),1)];
-f.fond.items=pool(B.filter(x=>x.id!=='riscaldamento'),o.min>=60?2:1,true);
-f.fig.items=pool(F,(o.min>=90?4:o.min>=60?3:2)+(fo==='figure'?1:0),true);
-f.trans.items=shuf(TR.filter(x=>x.l<=lv)).slice(0,o.min>=90?2:1).map(x=>x.id);
-f.cond.items=pool(E,fo==='forza'?3:2,true);
-f.stretch.items=pool(SR,fo==='flessibilita'?4:2,true);
-let tot=0;FASI.forEach(p=>{f[p.k].min=Math.max(5,Math.round(o.min*W[p.k]/100/5)*5);tot+=f[p.k].min});f.fig.min+=o.min-tot;
-const FN={equilibrato:'equilibrato',forza:'forza',flessibilita:'flessibilità',figure:'figure'};
-S.gen={nome:`Allenamento ${FN[fo]}, ${LV[lv].toLowerCase()}, ${o.min} min`,obiettivo:'',corsi:'',fasi:f};save();
-}
-const totMin=o=>FASI.reduce((s,p)=>s+(+o.fasi[p.k].min||0),0);
-function ptxt(o){let t=(o.nome||'Senza titolo')+` (${totMin(o)} min)\n`;if(o.obiettivo)t+='Obiettivo: '+o.obiettivo+'\n';if(o.corsi)t+='Corsi: '+o.corsi+'\n';
-FASI.forEach(p=>{const ph=o.fasi[p.k];if(!ph.items.length&&!ph.nota)return;t+=`\n${p.t} (${ph.min} min)\n`;ph.items.forEach(id=>{const x=byId[id];if(x)t+=`- ${x.n}${x.d?' '+x.d:''}\n`});if(ph.nota)t+='  Nota: '+ph.nota+'\n'});return t}
-function allenamento(){
-const o=S.gopt;if(!S.gen)genera();const g=S.gen;
-return sec('Allenamento di oggi','Composto con gli elementi del tuo spazio, dando precedenza a quelli in corso.')+
-`<div class="plan gen"><section><div class="gopt"><b>Livello</b>${chipRow('glv',[[0,'Principiante'],[1,'Intermedio'],[2,'Avanzato']],LVG())}<b>Durata</b>${chipRow('gmin',[[45,'45 min'],[60,'60 min'],[90,'90 min']],o.min)}<b>Obiettivo</b>${chipRow('gfocus',[['equilibrato','Equilibrato'],['forza','Forza'],['flessibilita','Flessibilità'],['figure','Figure']],o.focus)}</div>
-<button class="btn main big" data-sstart>Inizia l'allenamento</button>
-<div class="row" style="margin-top:12px"><button class="btn" data-gen>Genera un altro</button><details class="more inline"><summary>Altro</summary><div class="row"><button class="btn" data-gdiary>Segna come fatto oggi</button><button class="btn" data-gsave>Salva come scheda lezione</button><button class="btn" data-gcopy>Copia</button></div></details></div>${msg?`<p class="ok">${msg}</p>`:''}</section>
-<section><div class="phases">${FASI.map(p=>{const ph=g.fasi[p.k];return `<div class="ph"><header><h3>${p.t}</h3><b>${ph.min} min</b></header><ul>${ph.items.map(id=>`<li>${link(id)}${byId[id].d?` <span class="tag">${byId[id].d}</span>`:''}${byId[id].c!=='transizioni'&&!isMine(id)?' <span class="tag">dalla libreria</span>':''}</li>`).join('')}</ul></div>`}).join('')}</div>
-<p class="tag" style="margin-top:8px">Totale ${totMin(g)} min</p></section></div>`;
-}
-/* ---------- diario ---------- */
-function diario(){
-const D=[...S.diario].sort((a,b)=>b.data.localeCompare(a.data));const f=S.dform;
-const m30=D.filter(d=>d.data>=daysAgo(30));const cnt={};D.forEach(d=>d.items.forEach(i=>cnt[i]=(cnt[i]||0)+1));
-const top=Object.entries(cnt).sort((a,b)=>b[1]-a[1]).slice(0,3);
-const wk=[...Array(8)].map((_,i)=>{const a=daysAgo(7*(7-i)+6),b=daysAgo(7*(7-i));return D.filter(d=>d.data>=a&&d.data<=b).reduce((s,d)=>s+(+d.min||0),0)});const mx=Math.max(60,...wk);
-const acq=Object.values(S.mine).filter(m=>m.st==='acquisita').length;
-return sec('Diario')+
-`<div class="stats"><div><b>${m30.length}</b><span>allenamenti negli ultimi 30 giorni</span></div><div><b>${m30.reduce((s,d)=>s+(+d.min||0),0)}</b><span>minuti negli ultimi 30 giorni</span></div><div><b>${acq}</b><span>elementi acquisiti su ${Object.keys(S.mine).length} nel tuo spazio</span></div><div class="topx"><span>Più allenati</span>${top.map(([i,n])=>`<span>${link(i)} <span class="tag">${n} volte</span></span>`).join('')}</div></div>
-<div class="weeks" aria-label="Minuti per settimana, ultime 8 settimane, per data di inizio settimana">${wk.map((v,i)=>`<div><span class="v">${v||''}</span><i style="height:${v/mx*100}%"></i><span class="tag">${i===7?'questa':new Date(daysAgo(7*(7-i)+6)+'T00:00').toLocaleDateString('it-IT',{day:'numeric',month:'short'})}</span></div>`).join('')}</div>
-<div class="plan" style="margin-top:20px"><section class="out">${!dopen?`<button class="btn main big" data-dopen>+ Segna un allenamento</button>${msg?`<p class="ok">${msg}</p>`:''}</section>`:`<h3 class="h3">Nuovo allenamento</h3>
-<div class="cols" style="margin:0;gap:12px"><label class="field">Data<input type="date" id="dd" value="${f.data||today()}"></label><label class="field">Durata (min)<input type="number" id="dmin" min="0" step="5" value="${f.min||60}"></label></div>
-<b class="lb">Energia</b>${chipRow('en',[1,2,3,4,5].map(n=>[n,n]),f.en)}
-<b class="lb">Cosa hai allenato</b><ul class="its">${f.items.map((id,i)=>`<li>${link(id)}<button class="ic" data-drm="${i}" aria-label="Togli">×</button></li>`).join('')}</ul>
-<div class="add"><select id="dsel" aria-label="Elemento">${opts(Object.keys(COL))}</select><button class="btn" data-dadd>Aggiungi</button></div>
-<label class="field">Note<textarea id="dnote" rows="3" placeholder="Cosa è andato bene, cosa ripassare">${esc(f.nota)}</textarea></label>
-<div class="row"><button class="btn main" data-dsave>Salva</button><button class="btn" data-dopen>Annulla</button>${msg?`<span class="ok">${msg}</span>`:''}</div></section>`}
-<section><h3 class="h3">Allenamenti passati</h3><ol class="log">${D.map(d=>`<li><header><b>${fmtD(d.data)}</b><span class="tag">${d.min} min · energia ${d.en}/5</span><button class="ic" data-ddel="${d.id}" aria-label="Elimina">×</button></header><div class="tags">${d.items.map(link).join(', ')}</div>${d.nota?`<p>${esc(d.nota)}</p>`:''}</li>`).join('')||'<div class="empty">Ancora nessun allenamento.</div>'}</ol></section></div>`;
-}
-function addDiary(items,min,nota){lastSaved='d'+Date.now();S.diario.push({id:lastSaved,data:today(),min,en:3,items:[...new Set(items)].filter(i=>byId[i]&&byId[i].c!=='transizioni'),nota});save();msg='Aggiunto al diario.'}
-/* ---------- lezioni, piano ---------- */
-const curL=()=>S.lezioni.find(l=>l.id===S.lsel)||S.lezioni[0];
-function lezioni(){
-const L=curL();
-const tabs=`<div class="chips">${S.lezioni.map(k=>`<button class="chip" data-ls="${k.id}" aria-pressed="${L&&k.id===L.id}">${esc(k.nome||'Senza titolo')}</button>`).join('')}<button class="chip" data-lnew>+ Nuova</button></div>`;
-const head=sec('Schede lezione');
-if(!L)return head+tabs+'<div class="empty" style="margin-top:12px">Nessuna scheda lezione. Tocca <b>+ Nuova</b> per preparare una lezione da riusare nei tuoi corsi.</div>';
-return head+tabs+`<div class="plan" style="margin-top:8px"><section>
-<label class="field">Titolo<input id="lnome" value="${esc(L.nome)}"></label>
-<label class="field">Obiettivo<input id="lobj" value="${esc(L.obiettivo)}"></label>
-<label class="field">Corsi<input id="lcorsi" value="${esc(L.corsi)}" placeholder="Es. Principianti lunedì"></label>
-<div class="phases">${FASI.map(p=>{const ph=L.fasi[p.k];return `<div class="ph"><header><h3>${p.t}</h3><label class="mins"><input type="number" min="0" step="5" data-lf="min" data-f="${p.k}" value="${ph.min}" aria-label="Minuti ${p.t}"> min</label></header>
-<ul class="its">${ph.items.map((id,i)=>`<li>${link(id)}<button class="ic" data-lrm="${i}" data-f="${p.k}" aria-label="Togli">×</button></li>`).join('')}</ul>
-${ladding===p.k?`<div class="add"><select data-lsel="${p.k}" aria-label="Aggiungi a ${p.t}">${opts(p.src)}</select><button class="btn main" data-ladd="${p.k}">Aggiungi</button></div>`:`<button class="btn small" data-lopen="${p.k}">+ Aggiungi</button>`}
-${ph.nota||ladding===p.k?`<input class="note" data-lf="nota" data-f="${p.k}" value="${esc(ph.nota)}" placeholder="Note" aria-label="Note ${p.t}">`:''}</div>`}).join('')}</div></section>
-<section class="out"><h3 class="h3">Durata <span id="ltot">${totMin(L)}</span> min</h3><pre id="ltxt"></pre>
-<div class="row"><button class="btn main" data-lcopy>Copia</button><button class="btn" data-ldup>Duplica</button><details class="more inline"><summary>Altro</summary><div class="row"><button class="btn" data-ldiary>Segna come fatta oggi</button><button class="btn" data-ldel>${delAsk==='l'?'Conferma eliminazione':'Elimina'}</button></div></details></div>${msg?`<p class="ok">${msg}</p>`:''}</section></div>`;
-}
+/* ---------- piano di studio ---------- */
 function testo(){
 const P=S.piano;let t='Piano di studio: '+(P.nome||'senza titolo')+'\n';if(P.nota)t+=P.nota+'\n';
-for(const k in COL){const xs=COL[k].it.filter(x=>P.ids.includes(x.id));if(!xs.length)continue;t+='\n'+COL[k].t+'\n';
-xs.forEach((x,i)=>{t+=`${i+1}. ${x.n} (${LV[x.l]}${x.d?', '+x.d:''})\n`;if(S.passi)x.p.forEach((s,j)=>{t+=`   ${j+1}) ${s[0]}: ${s[1]}\n`});});}
-return P.ids.length?t:t+'\nNessun elemento scelto.';
+for(let k=0;k<GR.length;k++){const xs=F.filter(x=>grp(x)===k&&P.ids.includes(x.id));if(!xs.length)continue;t+='\n'+GR[k]+'\n';
+xs.forEach((x,i)=>{t+=`${i+1}. ${x.n}\n`;if(S.passi)x.p.forEach((s,j)=>{t+=`   ${j+1}) ${s[0]}${s[1]?': '+s[1]:''}\n`});});}
+return P.ids.length?t:t+'\nNessuna figura scelta.';
 }
 function piano(){
 const P=S.piano;
 return sec('Piano di studio','Scegli cosa far studiare agli allievi e invia il piano.')+
 `<div class="plan"><section><label class="field">Nome<input id="pnome" value="${esc(P.nome)}"></label>
 <label class="field">Nota per gli allievi<textarea id="pnota" rows="2">${esc(P.nota)}</textarea></label>
-<div class="pick">${Object.keys(COL).map(k=>`<details ${COL[k].it.some(x=>P.ids.includes(x.id))?'open':''}><summary>${COL[k].t} <span class="tag">${COL[k].it.filter(x=>P.ids.includes(x.id)).length} scelti</span></summary>`+COL[k].it.map(x=>`<label><input type="checkbox" data-pk="${x.id}" ${P.ids.includes(x.id)?'checked':''}><span><b>${x.n}</b><br><small>${LV[x.l]} · ${x.f}</small></span></label>`).join('')+'</details>').join('')}</div></section>
-<section class="out"><div class="row" style="justify-content:space-between"><h3 class="h3">${P.ids.length} elementi</h3><label class="row lb"><input type="checkbox" id="ppassi" ${S.passi?'checked':''} class="cb"> Con i passaggi</label></div>
+<div class="pick">${GR.map((n,k)=>{const xs=F.filter(x=>grp(x)===k),c=xs.filter(x=>P.ids.includes(x.id)).length;return xs.length?`<details data-g="${k}" ${c||!k?'open':''}><summary>${n} <span class="tag">${c} ${c===1?'scelta':'scelte'}</span></summary>`+xs.map(x=>`<label><input type="checkbox" data-pk="${x.id}" ${P.ids.includes(x.id)?'checked':''}><span><b>${x.n}</b>${x.a?`<br><small>${x.a}</small>`:''}</span></label>`).join('')+'</details>':''}).join('')}</div></section>
+<section class="out"><div class="row" style="justify-content:space-between"><h3 class="h3">${P.ids.length} figure</h3><label class="row lb"><input type="checkbox" id="ppassi" ${S.passi?'checked':''} class="cb"> Con i passaggi</label></div>
 <a class="btn main big" href="#condividi" style="margin:0 0 12px">Condividi con gli allievi</a><pre id="ptxt"></pre><div class="row"><button class="btn" id="pcopy">Copia come testo</button><button class="btn" id="pclear">Svuota</button><span class="ok" id="pmsg"></span></div></section></div>`;
 }
 /* ---------- coreografie ---------- */
@@ -840,49 +688,28 @@ const inRip=id=>isMine(id)&&S.mine[id].st!=='iniziare';
 const isDue=id=>!S.rip[id]||S.rip[id].due<=today();
 const dueList=()=>ALL.filter(x=>inRip(x.id)&&isDue(x.id)).sort((a,b)=>ST_ORD[S.mine[a.id].st]-ST_ORD[S.mine[b.id].st]).map(x=>x.id);
 const addDays=n=>{const d=new Date();d.setDate(d.getDate()+n);return ymd(d)};
-const FOCN={equilibrato:'equilibrato',forza:'forza',flessibilita:'flessibilità',figure:'figure'};
 function oggi(){
 const nMine=Object.keys(S.mine).length;
-const P=S.seguiti.map(l=>PERC.find(p=>p.l===l)).find(P=>P.ids.some(i=>S.mine[i]?.st!=='acquisita'));
-let hero;
-if(P){const done=P.ids.filter(i=>S.mine[i]?.st==='acquisita').length;const nx=P.ids.find(i=>S.mine[i]?.st!=='acquisita');const x=byId[nx];
-hero=`<section class="hero"><div class="k"><span>Prossima tappa</span><span>${P.n} · ${done} di ${P.ids.length}</span></div><div class="bar"><span style="width:${done/P.ids.length*100}%"></span></div><h3>${x.n}</h3>${x.pre.length?`<p style="margin:0;font-size:15px;color:#f2d9e5">Prima ripassa: ${x.pre.map(p=>byId[p].n).join(', ')}</p>`:''}<div class="row"><a class="btn main" href="#mio-${nx}">Apri la scheda</a><a class="btn" href="#miei-percorsi">Tutto il percorso</a></div></section>`}
-else hero=`<section class="hero"><div class="k"><span>${S.seguiti.length?'Percorso completato':'Da dove cominciare'}</span></div><h3>${S.seguiti.length?'Scegli il prossimo percorso':'Segui un percorso'}</h3><p style="margin:0;font-size:15px;color:#f2d9e5">Le tappe entrano nel tuo spazio nell'ordine giusto.</p><div class="row"><a class="btn main" href="#percorsi">Vedi i percorsi</a></div></section>`;
+const mineBy=st=>ALL.filter(x=>S.mine[x.id]?.st===st).sort((a,b)=>(b.id===S.last.mio)-(a.id===S.last.mio));
+const cors=mineBy('corso'),x=cors[0]||mineBy('iniziare')[0];let hero;
+if(x){const n=prog(x.id),k=nextStep(x.id);
+hero=`<section class="hero"><div class="k"><span>${cors[0]?'Riparti da qui':'La prossima figura'}</span><span>${n} di ${x.p.length} passaggi</span></div><div class="bar"><span style="width:${n/x.p.length*100}%"></span></div><h3>${x.n}</h3><p style="margin:0;font-size:15px;color:#f2d9e5">${k===null?'Tutti i passaggi fatti':`Passaggio ${k+1}: ${x.p[k][0]}`}</p><div class="row"><a class="btn main" href="#mio-${x.id}">Apri la scheda</a><a class="btn" href="#mio">Le mie figure</a></div></section>`}
+else hero=`<section class="hero"><div class="k"><span>${nMine?'Tutte acquisite':'Da dove cominciare'}</span></div><h3>${nMine?'Scegli la prossima figura':'Scegli le tue figure'}</h3><p style="margin:0;font-size:15px;color:#f2d9e5">Aprine una in libreria e aggiungila al tuo spazio.</p><div class="row"><a class="btn main" href="#figure">Vai alle figure</a></div></section>`;
 const nd=dueList().length;
-const tiles=`<div class="tiles"><a class="tile" href="#allenamento">${SVGI(IC.all)}<b>Allenamento</b><span>${S.sess&&!S.sess.end?'seduta in corso':S.gopt.min+' min · '+FOCN[S.gopt.focus]}</span><em>${S.sess&&!S.sess.end?'Riprendi':'Inizia'}</em></a>
-<a class="tile" href="#ripasso">${SVGI('<rect x="4" y="5" width="13" height="16" rx="2"/><path d="M8 3h10a2 2 0 0 1 2 2v13"/>')}<b>Ripasso</b><span>${nd?nd+(nd===1?' carta da rivedere':' carte da rivedere'):'niente in sospeso'}</span><em>${nd?'Inizia':'Apri'}</em></a></div>`;
-const ist=S.piani.map(p=>{const ok=p.ids.filter(i=>S.mine[i]?.st==='acquisita').length;return `<section class="ist"><header><b class="t">Dal tuo istruttore</b><button class="btn small" data-pdel="${p.id}">Togli</button></header><p style="margin:0;font-size:14px;color:var(--mute)">${esc(p.nome)} · ${ok} di ${p.ids.length} acquisiti</p>${p.nota?`<p style="margin:0;font-size:15px">${esc(p.nota)}</p>`:''}<div class="chips">${p.ids.filter(i=>byId[i]).map(i=>`<a href="#${isMine(i)?'mio-':''}${i}" class="${S.mine[i]?.st==='acquisita'?'ok':''}">${S.mine[i]?.st==='acquisita'?'✓ ':''}${byId[i].n}</a>`).join('')}</div></section>`}).join('');
-const cors=ALL.filter(x=>S.mine[x.id]?.st==='corso').sort((a,b)=>(b.id===S.last.mio)-(a.id===S.last.mio)).slice(0,2);
-const res=cors.length?`<section class="resume"><b>Riparti da qui</b>${cors.map(x=>`<a class="card" href="#mio-${x.id}"><b>${x.n}</b>${fracH(prog(x.id),x.p.length)}<small>${subLine(x.id)}</small></a>`).join('')}</section>`:'';
+const nc=S.coreo.length;
+const tiles=`<div class="tiles"><a class="tile" href="#ripasso">${SVGI('<rect x="4" y="5" width="13" height="16" rx="2"/><path d="M8 3h10a2 2 0 0 1 2 2v13"/>')}<b>Ripasso</b><span>${nd?nd+(nd===1?' carta da rivedere':' carte da rivedere'):'niente in sospeso'}</span><em>${nd?'Inizia':'Apri'}</em></a>
+<a class="tile" href="#coreografie">${SVGI(IC.cor)}<b>Coreografie</b><span>${nc?nc+(nc===1?' coreografia':' coreografie'):'componi la prima'}</span><em>${nc?'Apri':'Inizia'}</em></a></div>`;
+const ist=S.piani.map(p=>{const ok=p.ids.filter(i=>S.mine[i]?.st==='acquisita').length;return `<section class="ist"><header><b class="t">Dal tuo istruttore</b><button class="btn small" data-pdel="${p.id}">Togli</button></header><p style="margin:0;font-size:14px;color:var(--mute)">${esc(p.nome)} · ${ok} di ${p.ids.length} acquisite</p>${p.nota?`<p style="margin:0;font-size:15px">${esc(p.nota)}</p>`:''}<div class="chips">${p.ids.filter(i=>byId[i]).map(i=>`<a href="#${isMine(i)?'mio-':''}${i}" class="${S.mine[i]?.st==='acquisita'?'ok':''}">${S.mine[i]?.st==='acquisita'?'✓ ':''}${byId[i].n}</a>`).join('')}</div></section>`}).join('');
+const altre=cors.slice(1,3);const res=altre.length?`<section class="resume"><b>Anche in corso</b>${altre.map(x=>`<a class="card" href="#mio-${x.id}"><b>${x.n}</b>${fracH(prog(x.id),x.p.length)}<small>${subLine(x.id)}</small></a>`).join('')}</section>`:'';
 const d=new Date().toLocaleDateString('it-IT',{weekday:'long',day:'numeric',month:'long'});
-if(!nMine&&!S.piani.length)return sec('Oggi','',`<span class="tag">${d}</span>`)+`<div class="today">${hero}<div class="empty">Il tuo spazio è vuoto. Apri la <a href="#libreria">Libreria</a> e aggiungi figure, fondamentali, esercizi o stretching.</div></div>`;
+if(!nMine&&!S.piani.length)return sec('Oggi','',`<span class="tag">${d}</span>`)+`<div class="today">${hero}<div class="empty">Il tuo spazio è vuoto. Apri la <a href="#figure">Libreria</a> e aggiungi le figure che ti interessano.</div></div>`;
 return sec('Oggi','',`<span class="tag">${d}</span>`)+`<div class="today"><div style="display:grid;gap:12px">${hero}${tiles}</div><div style="display:grid;gap:12px">${ist}${res}</div></div>`;
-}
-/* ---------- libreria ---------- */
-const PLUS=id=>`<button class="plus" data-qadd="${id}" aria-label="Aggiungi ${esc(byId[id].n)} al mio spazio">+</button>`;
-const lrow=(x,extra)=>`<div class="lrow"><a href="#${isMine(x.id)?'mio-':''}${x.id}"><b>${x.n}</b><small>${dots(x.l)}<span>· ${COL[x.c].t}${extra?' · '+extra:''}</span></small></a>${isMine(x.id)?'<a class="btn small ok-b" href="#mio-'+x.id+'">Nel mio spazio</a>':PLUS(x.id)}</div>`;
-function libreria(){
-const acq=id=>S.mine[id]?.st==='acquisita';
-const ready=ALL.filter(x=>!isMine(x.id)&&x.pre.every(acq)).sort((a,b)=>(b.pre.length>0)-(a.pre.length>0)||a.l-b.l).slice(0,4);
-const almost=ALL.filter(x=>!isMine(x.id)&&x.pre.length&&x.pre.filter(p=>!acq(p)).length===1).sort((a,b)=>a.l-b.l).slice(0,3);
-const tiles=[...Object.keys(COL).map(k=>[k,COL[k].t,COL[k].it.length]),['percorsi','Percorsi',PERC.length]];
-return `<input class="search" id="lq" type="search" placeholder="Cerca in tutta la libreria" aria-label="Cerca in tutta la libreria" style="margin-top:4px">
-<nav class="racc" aria-label="Raccolte">${tiles.map(([k,n,c])=>`<a href="#${k}">${n}<span>${c}</span></a>`).join('')}</nav>
-<div id="lres"></div><div id="lhub">
-${ready.length?`<div class="hsec"><h3>Pronte per te</h3><span class="tag">prerequisiti acquisiti</span></div><div class="lgrid">${ready.map(x=>lrow(x)).join('')}</div>`:''}
-${almost.length?`<div class="hsec"><h3>Quasi pronte</h3><span class="tag">manca un passo</span></div><div class="lgrid">${almost.map(x=>lrow(x,'manca '+byId[x.pre.find(p=>!acq(p))].n)).join('')}</div>`:''}</div>`;
-}
-function libSearch(){
-const q=$('lq').value.trim().toLowerCase();$('lhub').hidden=!!q;
-if(!q){$('lres').innerHTML='';return}
-const xs=ALL.filter(x=>(x.n+' '+x.a+' '+x.f+' '+COL[x.c].t).toLowerCase().includes(q));
-$('lres').innerHTML=`<div class="hsec"><h3>${xs.length} risultati</h3></div><div class="lgrid">${xs.map(x=>lrow(x)).join('')||'<div class="empty">Nessun risultato.</div>'}</div>`;
 }
 /* ---------- ripasso a carte ---------- */
 let rdone=[],ragain=new Set();
 function ripasso(){
 const mode=`<div class="mode"><h2 style="font-size:clamp(28px,4vw,38px)">Ripasso</h2><div class="seg">${[['elenco','Elenco'],['carte','Carte']].map(([k,n])=>`<button data-rmode="${k}" aria-pressed="${S.rmode===k}">${n}</button>`).join('')}</div></div>`;
-if(S.rmode==='elenco')return mode+'<p class="pre" style="margin:0 0 12px">I passaggi in parole chiave degli elementi che hai scelto.</p>'+ripElenco();
+if(S.rmode==='elenco')return mode+'<p class="pre" style="margin:0 0 12px">I passaggi in parole chiave delle figure che hai scelto.</p>'+ripElenco();
 if(!ALL.some(x=>inRip(x.id)))return mode+'<div class="empty" style="margin-top:12px">'+RIPV()+'</div>';
 if(rq===null){rq=dueList().slice(0,10);rdone=[];ragain=new Set()}
 const tot=rdone.length+rq.length;
@@ -892,62 +719,33 @@ if(!rdone.length)return mode+`<div class="flash" style="margin-top:12px"><div cl
 const ok=rdone.filter(Boolean).length;
 return mode+`<div class="flash" style="margin-top:12px">${bar}<div class="fcard" style="min-height:0"><h2>Ripasso finito</h2><p style="margin:0;font-size:18px"><b style="color:var(--ok)">${ok} ricordate</b> · <b style="color:var(--todo)">${rdone.length-ok} da rivedere</b></p><div class="row"><a class="btn main" href="#oggi">Torna a Oggi</a><button class="btn" data-rall>Ripassa ancora tutto</button></div></div></div>`}
 const x=byId[rq[0]],m=S.mine[x.id];
-return mode+`<div class="flash" style="margin-top:12px"><div class="row" style="justify-content:space-between"><span class="tag">${COL[x.c].t}</span><span class="tag">Carta ${rdone.length+1} di ${tot}</span></div>${bar}
+return mode+`<div class="flash" style="margin-top:12px"><div class="row" style="justify-content:space-between"><span class="tag">${GR[grp(x)]}</span><span class="tag">Carta ${rdone.length+1} di ${tot}</span></div>${bar}
 <article class="fcard"><div class="row" style="justify-content:space-between"><span class="tag">${x.p.length} passaggi</span>${stPill(x.id)}</div><h2>${x.n}</h2>
-${rshow?`<ol>${x.p.map(s=>`<li>${s[0]}</li>`).join('')}</ol><p class="safe">${x.s[0]}</p>${m.nota?`<p class="pre" style="margin:0;font-style:italic">${esc(m.nota)}</p>`:''}`:`<p class="pre" style="margin:0;font-size:17px">Quali sono i ${x.p.length} passaggi? Dilli a memoria, poi controlla.</p><button class="btn main big" data-rshow>Mostra i passaggi</button>`}</article>
+${rshow?`<ol>${x.p.map(s=>`<li>${s[0]}</li>`).join('')}</ol>${x.s[0]?`<p class="safe">${x.s[0]}</p>`:''}${m.nota?`<p class="pre" style="margin:0;font-style:italic">${esc(m.nota)}</p>`:''}`:`<p class="pre" style="margin:0;font-size:17px">Quali sono i ${x.p.length} passaggi? Dilli a memoria, poi controlla.</p><button class="btn main big" data-rshow>Mostra i passaggi</button>`}</article>
 ${rshow?'<div class="fbtns"><button class="btn no" data-rno>Da rivedere</button><button class="btn yes" data-rok>Ricordavo</button></div>':''}</div>`;
 }
-/* ---------- seduta guidata ---------- */
-const sPh=g=>FASI.filter(p=>g.fasi[p.k].items.length||+g.fasi[p.k].min);
-const el=(acc,run)=>acc+(run?(Date.now()-run)/1000:0);
-const mmss=s=>{s=Math.round(s);const neg=s<0;s=Math.abs(s);return (neg?'+':'')+Math.floor(s/60)+':'+pad(s%60)};
-function seduta(){
-const s=S.sess;
-if(!s)return sec('Seduta')+'<div class="empty">Nessuna seduta in corso. <a href="#allenamento">Torna all\'allenamento</a>.</div>';
-const g=s.g,P=sPh(g);
-if(s.end){const r=S.diario.find(x=>x.id===s.saved);
-return `<div class="sess"><h2 style="font-size:32px">Allenamento finito</h2>
-<div class="stats"><div><b>${s.min}</b><span>${s.min===1?'minuto':'minuti'}</span></div><div><b>${r?r.items.length:0}</b><span>${r&&r.items.length===1?'elemento allenato':'elementi allenati'}</span></div></div>
-${r?`<p class="ok" style="margin:0">Salvato nel diario.</p><b class="lb">Energia</b>${chipRow('sen',[1,2,3,4,5].map(n=>[n,n]),r.en)}
-<label class="field">Note<textarea id="snote" rows="3" placeholder="Cosa è andato bene, cosa ripassare">${esc(r.nota===g.nome?'':r.nota)}</textarea></label>`:''}
-<div class="row"><button class="btn main" data-sfine>Fatto</button>${r?'<button class="btn" data-sdel>Non salvare</button>':''}</div></div>`}
-const ph=P[s.f],F=g.fasi[ph.k],rem=F.min*60-el(s.acc,s.run);
-return `<div class="sess"><div class="top2"><button class="btn small" data-sx>${delAsk==='sx'?'Interrompi la seduta':'× Chiudi'}</button><span class="tag" style="font-weight:600">${esc(g.nome)}</span><b id="stot" style="font-variant-numeric:tabular-nums">${mmss(el(s.tacc,s.trun))}</b></div>
-<div class="ph2">${P.map((p,i)=>`<span class="${i<s.f?'d':i===s.f?'c':''}" style="flex:${Math.max(3,+g.fasi[p.k].min)}"></span>`).join('')}</div>
-<p style="margin:0;font-weight:600;color:var(--silk)">Fase ${s.f+1} di ${P.length} · ${ph.t}</p>
-<div class="clock"><b id="sclk" class="${rem<0?'over':''}">${mmss(rem)}</b><span>${s.run?'rimasti di '+F.min+' minuti':'in pausa'}</span></div>
-<section class="now"><h3>${ph.t}</h3>${F.nota?`<span class="tag">${esc(F.nota)}</span>`:''}<ul>${F.items.map(id=>{const x=byId[id],on=s.done.includes(id);return `<li><button data-sdone="${id}" aria-pressed="${on}"><i>${on?'✓':''}</i><span style="flex:1">${x.n}${x.d?` <span class="tag">${x.d}</span>`:''}</span></button></li>`}).join('')||'<li class="tag">Nessun elemento in questa fase.</li>'}</ul></section>
-<div class="sctl"><button class="btn" data-spause>${s.run?'Pausa':'Riprendi'}</button><button class="btn main" data-snext>${s.f<P.length-1?'Fase successiva':'Termina'}</button></div>
-${s.f<P.length-1?`<p class="tag" style="margin:0;text-align:center">Poi: ${P[s.f+1].t}, ${g.fasi[P[s.f+1].k].min} min</p>`:''}</div>`;
-}
-function startTick(){stopTick();let buzzed=false;tick=setInterval(()=>{const s=S.sess;if(!s||s.end||!$('sclk')){stopTick();return}const P=sPh(s.g),F=s.g.fasi[P[s.f].k];const rem=F.min*60-el(s.acc,s.run);$('sclk').textContent=mmss(rem);$('sclk').classList.toggle('over',rem<0);$('stot').textContent=mmss(el(s.tacc,s.trun));if(rem<=0&&rem>-1.5&&!buzzed&&s.run){buzzed=true;navigator.vibrate?.([200,100,200])}},1000)}
-function stopTick(){clearInterval(tick);tick=0;if(wlock){wlock.release().catch(()=>{});wlock=null}}
-function lockOn(){if('wakeLock' in navigator&&!wlock)navigator.wakeLock.request('screen').then(l=>{wlock=l;l.addEventListener('release',()=>{if(wlock===l)wlock=null})}).catch(()=>{})}
-function endSess(){const s=S.sess,g=s.g,P=sPh(g);s.tacc=el(s.tacc,s.trun);s.trun=null;s.run=null;s.end=true;s.min=Math.max(1,Math.round(s.tacc/60));
-const items=s.done.length?s.done:P.slice(0,s.f+1).flatMap(p=>g.fasi[p.k].items);
-addDiary(items,s.min,g.nome);s.saved=lastSaved;msg='';stopTick()}
 /* ---------- piano condiviso ---------- */
 const b64e=str=>btoa(unescape(encodeURIComponent(str))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
 const b64d=str=>decodeURIComponent(escape(atob(str.replace(/-/g,'+').replace(/_/g,'/'))));
-const encPiano=P=>b64e(JSON.stringify({n:P.nome,t:P.nota,i:P.ids}));
-function decPiano(code){try{const o=JSON.parse(b64d(code));const ids=(o.i||[]).filter(i=>byId[i]&&COL[byId[i].c]);return ids.length?{nome:String(o.n||'Piano di studio').slice(0,120),nota:String(o.t||'').slice(0,500),ids}:null}catch(e){return null}}
+const encPiano=P=>{const f=S.figs.filter(x=>P.ids.includes(x.id));return b64e(JSON.stringify({n:P.nome,t:P.nota,i:P.ids,...(f.length?{f}:{})}))};
+function decPiano(code){try{const o=JSON.parse(b64d(code));const figs=(Array.isArray(o.f)?o.f:[]).slice(0,100).filter(f=>figOk(f)&&!byId[f.id]).map(f=>({id:f.id,n:String(f.n),g:+f.g||0,a:String(f.a||''),p:String(f.p),s:String(f.s||''),e:String(f.e||''),u:String(f.u||'')}));const ids=(o.i||[]).filter(i=>byId[i]?.c==='figure'||figs.some(f=>f.id===i));return ids.length?{nome:String(o.n||'Piano di studio').slice(0,120),nota:String(o.t||'').slice(0,500),ids,figs}:null}catch(e){return null}}
 const pianoUrl=()=>location.href.split('#')[0]+'#piano='+encPiano(S.piano);
 function condividi(){
 const P=S.piano;const back=`<div class="lhead"><a href="#piano">‹ Piano di studio</a></div>`;
-if(!P.ids.length)return back+sec(esc(P.nome||'Piano di studio'))+'<div class="empty">Scegli almeno un elemento nel <a href="#piano">piano di studio</a>.</div>';
-let svg='';try{const q=qrcode(0,'M');q.addData(pianoUrl());q.make();svg=q.createSvgTag({cellSize:4,margin:2,scalable:true})}catch(e){}
-return back+sec(esc(P.nome||'Piano di studio'),`${P.ids.length} elementi`)+`<div class="plan"><section>
-<div class="share">${svg?`<div class="qr" role="img" aria-label="Codice QR del piano">${svg}</div>`:''}<div style="display:grid;gap:6px;flex:1 1 180px"><b>Inquadra per aggiungere</b><span>Gli elementi entrano nel Mio spazio di chi apre il link.</span></div></div>
+if(!P.ids.length)return back+sec(esc(P.nome||'Piano di studio'))+'<div class="empty">Scegli almeno una figura nel <a href="#piano">piano di studio</a>.</div>';
+let svg='';try{if(pianoUrl().length>1200)throw 0;const q=qrcode(0,'M');q.addData(pianoUrl());q.make();svg=q.createSvgTag({cellSize:4,margin:2,scalable:true})}catch(e){}
+return back+sec(esc(P.nome||'Piano di studio'),`${P.ids.length} figure`)+`<div class="plan"><section>
+<div class="share">${svg?`<div class="qr" role="img" aria-label="Codice QR del piano">${svg}</div>`:''}<div style="display:grid;gap:6px;flex:1 1 180px"><b>${svg?'Inquadra per aggiungere':'Manda il link agli allievi'}</b><span>Le figure entrano nel Mio spazio di chi apre il link.</span></div></div>
 <div class="row" style="margin-top:12px">${navigator.share?'<button class="btn main" data-pshare>Invia il link</button>':''}<button class="btn${navigator.share?'':' main'}" data-plink>Copia il link</button><span class="ok" id="lmsg"></span></div></section>
-<section>${P.nota?`<div class="box">${esc(P.nota)}</div>`:''}<ol class="log">${P.ids.filter(i=>byId[i]).map(i=>`<li><b>${byId[i].n}</b> <span class="tag">${COL[byId[i].c].t} · ${LV[byId[i].l]}</span></li>`).join('')}</ol></section></div>`;
+<section>${P.nota?`<div class="box">${esc(P.nota)}</div>`:''}<ol class="log">${P.ids.filter(i=>byId[i]).map(i=>`<li><b>${byId[i].n}</b> <span class="tag">${GR[grp(byId[i])]}</span></li>`).join('')}</ol></section></div>`;
 }
 function ricevi(){
 const R=rpiano;
 if(!R)return `<div class="sess"><h2>Link non valido</h2><p class="pre">Il piano di studio non si legge. Chiedi all'istruttore di inviarlo di nuovo.</p><div class="row"><a class="btn main" href="#oggi">Vai a Oggi</a></div></div>`;
-const nuovi=R.ids.filter(i=>!isMine(i)).length;
+const fx=i=>byId[i]||mkFig(R.figs.find(f=>f.id===i));const nuovi=R.ids.filter(i=>!isMine(i)).length;
 return `<div class="sess"><span class="tag" style="font-weight:600">Piano di studio dal tuo istruttore</span><h2 style="font-size:30px">${esc(R.nome)}</h2>${R.nota?`<div class="box" style="margin:0">${esc(R.nota)}</div>`:''}
-<ol class="log">${R.ids.map(i=>`<li><b>${byId[i].n}</b> <span class="tag">${COL[byId[i].c].t}</span>${isMine(i)?` ${stPill(i)}`:''}</li>`).join('')}</ol>
-<div class="row"><button class="btn main big" data-pimp style="margin:0">${nuovi?`Aggiungi al mio spazio (${nuovi} nuovi)`:'Segui questo piano'}</button></div><a class="btn" href="#oggi">Non ora</a></div>`;
+<ol class="log">${R.ids.map(i=>`<li><b>${fx(i).n}</b> <span class="tag">${GR[grp(fx(i))]}</span>${isMine(i)?` ${stPill(i)}`:''}</li>`).join('')}</ol>
+<div class="row"><button class="btn main big" data-pimp style="margin:0">${nuovi?`Aggiungi al mio spazio (${nuovi} nuove)`:'Segui questo piano'}</button></div><a class="btn" href="#oggi">Non ora</a></div>`;
 }
 /* ---------- video personale ---------- */
 let vmsg='',vurl='';
@@ -961,28 +759,19 @@ vop('readwrite',st=>st.put(f,id)).then(()=>{S.vid[id]=today();save();render()}).
 /* ---------- annulla ---------- */
 function showUndo(label,fn){undo=fn;const t=$('toast');t.innerHTML=`<span>${label}</span><button>Annulla</button>`;t.hidden=false;clearTimeout(utimer);utimer=setTimeout(hideUndo,6000)}
 function hideUndo(){undo=null;$('toast').hidden=true;clearTimeout(utimer)}
-function afterRender(v){if(v==='seduta'&&S.sess&&!S.sess.end){startTick();if(S.sess.run)lockOn()}if(v!=='seduta')stopTick()}
 /* ---------- nuovi pulsanti ---------- */
 function handleNew(t,d){
-const s=S.sess;
 if('rmode' in d){S.rmode=d.rmode;rq=null;save();render()}
 else if('rshow' in d){rshow=true;render()}
 else if('rok' in d||'rno' in d){const id=rq.shift();const ok='rok' in d;const b=ok?Math.min(4,(S.rip[id]?.b??-1)+1):0;S.rip[id]={b,due:addDays([1,3,7,14,30][b])};rdone.push(ok);if(!ok&&!ragain.has(id)){ragain.add(id);rq.push(id)}rshow=false;save();render()}
 else if('rall' in d){rq=ALL.filter(x=>inRip(x.id)).sort((a,b)=>ST_ORD[S.mine[a.id].st]-ST_ORD[S.mine[b.id].st]).map(x=>x.id);rdone=[];ragain=new Set();rshow=false;render()}
-else if('qadd' in d){const id=d.qadd;addMine(id);save();render();showUndo(byId[id].n+' aggiunta al mio spazio',()=>{delete S.mine[id]})}
-else if('sstart' in d){if(!S.gen)genera();const now=Date.now();S.sess={g:JSON.parse(JSON.stringify(S.gen)),f:0,acc:0,run:now,tacc:0,trun:now,done:[],end:false};save();location.hash='seduta'}
-else if('spause' in d){if(s.run){s.acc=el(s.acc,s.run);s.tacc=el(s.tacc,s.trun);s.run=s.trun=null;stopTick()}else{s.run=s.trun=Date.now();lockOn()}save();render()}
-else if('snext' in d){const P=sPh(s.g);if(s.f>=P.length-1)endSess();else{const now=Date.now(),on=!!s.run;s.tacc=el(s.tacc,s.trun);s.trun=on?now:null;s.acc=0;s.run=on?now:null;s.f++}save();render();scrollTo(0,0)}
-else if('sdone' in d){const i=s.done.indexOf(d.sdone);i<0?s.done.push(d.sdone):s.done.splice(i,1);save();render()}
-else if('sx' in d){if(delAsk!=='sx'){delAsk='sx';render()}else{delAsk='';S.sess=null;stopTick();save();location.hash='allenamento'}}
-else if('sen' in d){const r=S.diario.find(x=>x.id===s.saved);if(r){r.en=+d.sen;save()}render()}
-else if('sfine' in d){const r=s&&S.diario.find(x=>x.id===s.saved);if(r&&r.nota===s.g.nome)r.nota='';S.sess=null;save();location.hash='diario'}
-else if('sdel' in d){S.diario=S.diario.filter(x=>x.id!==s.saved);S.sess=null;save();location.hash='allenamento'}
 else if('plink' in d){copy(pianoUrl(),$('lmsg'))}
 else if('pshare' in d){navigator.share({title:S.piano.nome||'Piano di studio',text:S.piano.nota||'',url:pianoUrl()}).catch(()=>{})}
-else if('pimp' in d){const R=rpiano;R.ids.forEach(addMine);S.piani=S.piani.filter(p=>p.nome!==R.nome);S.piani.push({id:'pi'+Date.now(),...R,data:today()});rpiano=null;save();location.hash='oggi'}
+else if('pimp' in d){const {figs,...R}=rpiano;figs.forEach(f=>{if(!byId[f.id]){S.figs.push(f);setFig(f)}});R.ids.forEach(addMine);S.piani=S.piani.filter(p=>p.nome!==R.nome);S.piani.push({id:'pi'+Date.now(),...R,data:today()});rpiano=null;save();location.hash='oggi'}
 else if('pdel' in d){const i=S.piani.findIndex(p=>p.id===d.pdel),it=S.piani[i];S.piani.splice(i,1);save();render();showUndo('Piano tolto da Oggi',()=>{S.piani.splice(i,0,it)})}
 else if('vdel' in d){if(delAsk!=='v'){delAsk='v';render()}else{delAsk='';const id=d.vdel;vop('readwrite',st=>st.delete(id)).catch(()=>{});delete S.vid[id];save();render()}}
+else if('grp' in d){gsel=+d.grp;render()}
+else if('fdel' in d){if(delAsk!=='f'){delAsk='f';render()}else{delAsk='';fdelete(d.fdel)}}
 else if('ced' in d){const i=+d.ced;cedit=cedit===i?-1:i;render()}
 else return false;
 return true;
@@ -1002,20 +791,19 @@ let x=null,v;
 if(h.startsWith('piano=')){rpiano=decPiano(h.slice(6));v='ricevi'}else
 if(h.startsWith('mio-')&&isMine(h.slice(4))){x=byId[h.slice(4)];v='mio'}
 else if(byId[h]&&COL[byId[h].c]){x=byId[h];v=x.c}
-else v=VIEWS.includes(h)?h:'oggi';
-document.body.classList.toggle('focus',v==='seduta'||v==='ricevi');if(v!=='seduta')stopTick();if(v!=='ripasso'){rq=null;rshow=false}if(v!=='coreografie')cedit=-1;
-if(v!=='lezioni')ladding='';
+else if(h.startsWith('modifica-')&&byId[h.slice(9)]?.mia)v='nuova-figura';
+else v=h==='libreria'?'figure':VIEWS.includes(h)?h:'oggi';
+fedit=h.startsWith('modifica-')&&v==='nuova-figura'?h.slice(9):'';
+document.body.classList.toggle('focus',v==='ricevi');if(v!=='ripasso'){rq=null;rshow=false}if(v!=='coreografie')cedit=-1;
 nav(v==='ricevi'?'oggi':v);const app=$('app'),M=$('main');
 const listed=COL[v]||v==='mio';app.classList.toggle('full',!listed);
 if(!listed){app.classList.remove('detail');curV=v;
-const F2={ripasso,piano,coreografie:coreo,percorsi,'miei-percorsi':mieiPercorsi,allenamento,lezioni,diario,oggi,libreria,seduta,condividi,ricevi};M.innerHTML=F2[v]();
-afterRender(v);
+const F2={ripasso,piano,coreografie:coreo,oggi,condividi,ricevi,'nuova-figura':nuovaFigura};M.innerHTML=F2[v]();
 if(v==='piano')$('ptxt').textContent=testo();
 if(v==='coreografie'&&$('ctxt'))$('ctxt').textContent=ctesto(curCo());
-if(v==='lezioni'&&$('ltxt'))$('ltxt').textContent=ptxt(curL());
 msg='';save();return}
-if(curV!==v){curV=v;$('q').value='';$('q').placeholder=v==='mio'?'Cerca nel mio spazio':COL[v].ph}
-$('ahead').innerHTML=v==='mio'?'':`<div class="lhead"><a href="#libreria">‹ Libreria</a><h2>${COL[v].t}</h2></div>`;
+if(curV!==v){curV=v;$('q').value='';$('q').placeholder=v==='mio'?'Cerca nelle mie figure':COL[v].ph}
+$('ahead').innerHTML=v==='mio'?'':`<div class="lhead"><h2>Figure</h2><a class="btn small" href="#nuova-figura" style="color:var(--silk)">+ Inserisci figura</a></div><div class="racc" role="group" aria-label="Gruppi">${['Tutte','Salite','Principianti','Intermedie','Avanzate'].map((n,i)=>`<button data-grp="${i-1}" aria-pressed="${gsel===i-1}">${n}</button>`).join('')}</div>`;
 if(x){S.last[v]=x.id;save()}
 let cur=x||byId[S.last[v]];
 if(v==='mio'){if(!cur||!isMine(cur.id))cur=ALL.find(i=>isMine(i.id)&&S.mine[i.id].st==='corso')||ALL.find(i=>isMine(i.id))}
@@ -1031,12 +819,10 @@ const curItem=()=>{const h=location.hash.slice(1);if(curV==='mio'){const i=byId[
 const copy=(txt,el)=>navigator.clipboard.writeText(txt).then(()=>{msg='Copiato';if(el)el.textContent='Copiato';else render()},()=>{msg='Copia non riuscita';if(el)el.textContent=msg;else render()});
 $('q').addEventListener('input',()=>list(curItem()?.id));
 app.addEventListener('click',e=>{
-const t=e.target.closest('button,input');if(!t)return;const d=t.dataset;const c=curCo(),L=curL();
-if(!['cdel','ldel','rmm','lascia','vdel','sx'].some(k=>k in d))delAsk='';
+const t=e.target.closest('button,input');if(!t)return;const d=t.dataset;const c=curCo();
+if(!['cdel','rmm','vdel','fdel'].some(k=>k in d))delAsk='';
 if(handleNew(t,d))return;
 if(t.id==='fbtn'){fopen=!fopen;filters()}
-else if('lv' in d){flv=+d.lv;filters();list(curItem()?.id)}
-else if('mty' in d){mty=d.mty;filters();list(curItem()?.id)}
 else if('mst' in d){mst=d.mst;filters();list(curItem()?.id)}
 else if('addm' in d){addMine(d.addm);save();render()}
 else if('rmm' in d){if(delAsk!=='m'){delAsk='m';render()}else{delAsk='';delete S.mine[d.rmm];delete S.check[d.rmm];save();location.hash='mio'}}
@@ -1044,39 +830,12 @@ else if('ms' in d){const id=curItem().id,m=S.mine[id];if(d.ms==='acquisita'){S.c
 else if('k' in d){const it=curItem(),m=S.mine[it.id];const ck=m.st==='acquisita'?it.p.map(()=>true):(S.check[it.id]||[]);ck[+d.k]=!ck[+d.k];S.check[it.id]=ck;if(m.st==='iniziare')m.st='corso';if(m.st==='acquisita'&&!ck[+d.k]){m.st='corso';delete m.acq}save();render()}
 else if('reset' in d){delete S.check[curItem().id];save();render()}
 else if('go' in d){location.hash=curV}
-else if('plv' in d){plv=+d.plv;render()}
-else if('segui' in d){const l=+d.segui;PERC.find(p=>p.l===l).ids.forEach(addMine);if(!S.seguiti.includes(l))S.seguiti.push(l);save();location.hash='miei-percorsi'}
-else if('lascia' in d){if(delAsk!=='p'+d.lascia){delAsk='p'+d.lascia;render()}else{delAsk='';S.seguiti=S.seguiti.filter(l=>l!==+d.lascia);save();render()}}
-else if('rty' in d){rty=d.rty;render()}
 else if('rst' in d){rst=d.rst;render()}
-else if('glv' in d){S.gopt.lv=+d.glv;genera();render()}
-else if('gmin' in d){S.gopt.min=+d.gmin;genera();render()}
-else if('gfocus' in d){S.gopt.focus=d.gfocus;genera();render()}
-else if('gen' in d){genera();render()}
-else if('gsave' in d){const id='l'+Date.now();S.lezioni.push({id,...JSON.parse(JSON.stringify(S.gen))});S.lsel=id;save();location.hash='lezioni'}
-else if('gdiary' in d){const g=S.gen;addDiary(FASI.flatMap(p=>g.fasi[p.k].items),totMin(g),g.nome);render()}
-else if('gcopy' in d)copy(ptxt(S.gen));
-else if('ls' in d){S.lsel=d.ls;ladding='';save();render()}
-else if('lnew' in d){const id='l'+Date.now();S.lezioni.push({id,nome:'Nuova lezione',obiettivo:'',corsi:'',fasi:emptyF()});S.lsel=id;save();render()}
-else if('ldup' in d){const id='l'+Date.now();S.lezioni.push({...JSON.parse(JSON.stringify(L)),id,nome:L.nome+' (copia)'});S.lsel=id;save();render()}
-else if('lopen' in d){ladding=d.lopen;render()}
-else if('ladd' in d){L.fasi[d.ladd].items.push(app.querySelector(`[data-lsel="${d.ladd}"]`).value);save();render()}
-else if('lrm' in d){L.fasi[d.f].items.splice(+d.lrm,1);save();render()}
-else if('lcopy' in d)copy(ptxt(L));
-else if('ldiary' in d){addDiary(FASI.flatMap(p=>L.fasi[p.k].items),totMin(L),L.nome);render()}
-else if('ldel' in d){if(delAsk!=='l'){delAsk='l';render()}else{delAsk='';S.lezioni=S.lezioni.filter(k=>k!==L);S.lsel=S.lezioni[0]?.id;save();render()}}
-else if('pk' in d){const ids=S.piano.ids;S.piano.ids=t.checked?[...ids,d.pk]:ids.filter(i=>i!==d.pk);save();$('ptxt').textContent=testo();const s=t.closest('details').querySelector('summary .tag');s.textContent=COL[byId[d.pk].c].it.filter(x=>S.piano.ids.includes(x.id)).length+' scelti';app.querySelector('.out .h3').textContent=S.piano.ids.length+' elementi'}
+else if('pk' in d){const ids=S.piano.ids;S.piano.ids=t.checked?[...ids,d.pk]:ids.filter(i=>i!==d.pk);save();$('ptxt').textContent=testo();const s=t.closest('details').querySelector('summary .tag');const k=F.filter(x=>grp(x)===grp(byId[d.pk])&&S.piano.ids.includes(x.id)).length;s.textContent=k+(k===1?' scelta':' scelte');app.querySelector('.out .h3').textContent=S.piano.ids.length+' figure'}
 else if(t.id==='ppassi'){S.passi=t.checked;save();$('ptxt').textContent=testo()}
 else if(t.id==='pclear'){S.piano.ids=[];save();render()}
 else if(t.id==='pcopy')copy(testo(),$('pmsg'));
 else if(t.id==='ccopy')copy(ctesto(c),$('cmsg'));
-else if('dopen' in d){dopen=!dopen;render()}
-else if('en' in d){S.dform.en=+d.en;save();render()}
-else if('dadd' in d){S.dform.items.push($('dsel').value);save();render()}
-else if('drm' in d){S.dform.items.splice(+d.drm,1);save();render()}
-else if('dsave' in d){const f=S.dform;if(!f.items.length&&!f.nota){msg='Aggiungi almeno un elemento o una nota.';render();return}
-S.diario.push({id:'d'+Date.now(),data:f.data||today(),min:+f.min||60,en:f.en,items:f.items,nota:f.nota||''});S.dform={items:[],en:3};dopen=false;save();msg='Salvato.';render()}
-else if('ddel' in d){const i=S.diario.findIndex(x=>x.id===d.ddel),it=S.diario[i];S.diario.splice(i,1);save();render();showUndo('Allenamento eliminato',()=>{S.diario.splice(i,0,it)})}
 else if('cs' in d){S.csel=d.cs;save();render()}
 else if('cnew' in d){const id='c'+Date.now();S.coreo.push({id,nome:'Nuova coreografia',musica:'',nota:'',items:[]});S.csel=id;save();render()}
 else if('cadd' in d){c.items.push({fig:$('cadd').value,tempo:'',nota:''});save();render()}
@@ -1085,18 +844,15 @@ else if('mv' in d){const i=+d.i,j=i+ +d.mv;[c.items[i],c.items[j]]=[c.items[j],c
 else if('rm' in d){const i=+d.rm,it=c.items.splice(i,1)[0];cedit=-1;save();render();showUndo('Passaggio tolto',()=>{c.items.splice(i,0,it)})}
 else if('cdel' in d){if(delAsk!=='c'){delAsk='c';render()}else{delAsk='';S.coreo=S.coreo.filter(k=>k!==c);S.csel=S.coreo[0]?.id;save();render()}}
 });
-app.addEventListener('input',e=>{const t=e.target,c=curCo(),L=curL();
+app.addEventListener('input',e=>{const t=e.target,c=curCo();if(t.form?.id==='nf'){if(!fedit){S.fdraft=fread();save()}return}
 if(t.id==='mnote'){S.mine[curItem().id].nota=t.value;save();return}
 if(t.id==='pnome'){S.piano.nome=t.value;save();$('ptxt').textContent=testo()}
 if(t.id==='pnota'){S.piano.nota=t.value;save();$('ptxt').textContent=testo()}
 if(c&&$('ctxt')){if(t.id==='cnome')c.nome=t.value;if(t.id==='cmus')c.musica=t.value;if(t.id==='cnota')c.nota=t.value;if(t.dataset.cf)c.items[+t.dataset.i][t.dataset.cf]=t.value;save();$('ctxt').textContent=ctesto(c)}
-if(L&&$('ltxt')){if(t.id==='lnome')L.nome=t.value;if(t.id==='lobj')L.obiettivo=t.value;if(t.id==='lcorsi')L.corsi=t.value;if(t.dataset.lf)L.fasi[t.dataset.f][t.dataset.lf]=t.dataset.lf==='min'?+t.value||0:t.value;save();$('ltxt').textContent=ptxt(L);$('ltot').textContent=totMin(L)}
-if(t.id==='dd')S.dform.data=t.value;if(t.id==='dmin')S.dform.min=t.value;if(t.id==='dnote')S.dform.nota=t.value;if(['dd','dmin','dnote'].includes(t.id))save();
 });
-app.addEventListener('change',e=>{if(e.target.id==='cnome'||e.target.id==='lnome')render();if(e.target.id==='vfile')saveVid(e.target)});
-app.addEventListener('input',e=>{if(e.target.id==='lq')libSearch();if(e.target.id==='snote'&&lastSaved){const r=S.diario.find(x=>x.id===lastSaved);if(r){r.nota=e.target.value;save()}}});
+app.addEventListener('change',e=>{if(e.target.id==='cnome')render();if(e.target.id==='vfile')saveVid(e.target)});
+app.addEventListener('submit',e=>{e.preventDefault();if(e.target.id==='nf')fsave()});
 $('toast').addEventListener('click',e=>{if(e.target.closest('button')&&undo){const f=undo;hideUndo();f();save();render()}});
-document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&curV==='seduta'&&S.sess&&S.sess.run)lockOn()});
 /* ---------- impostazioni e modalità commenti ----------
    I commenti stanno in localStorage "tessuti.commenti", separati dai dati dell'app.
    Si inviano come testo leggibile + link #commenti=…, che li riapre al loro posto. */
@@ -1117,7 +873,9 @@ if(r&&(r.id==='tabs'||r.classList.contains('top')))return '*';
 if((!r||r.id==='main')&&(COL[curV]||curV==='mio')){const it=curItem();const det=app.classList.contains('detail')||innerWidth>=900;if(it&&det)return (curV==='mio'?'mio-':'')+it.id}
 return curV;
 }
+const CMOLD={libreria:'Libreria',fondamentali:'Libreria › Fondamentali',esercizi:'Libreria › Esercizi',stretching:'Libreria › Stretching',percorsi:'Libreria › Percorsi','miei-percorsi':'Mio spazio › Percorsi',allenamento:'Allenati › Allenamento',diario:'Allenati › Diario',seduta:'Allenati › Seduta',lezioni:'Insegna › Schede lezione'};
 function cmTitle(s){
+if(CMOLD[s])return CMOLD[s]+' (tolta)';
 if(s==='*')return 'Barra di navigazione';if(s==='ricevi')return 'Piano ricevuto';
 const mio=s.startsWith('mio-')&&byId[s.slice(4)],it=mio||(!VIEWS.includes(s)&&byId[s]);
 const v=mio?'mio':it?it.c:s,g=GROUPS.find(g=>g[2].some(k=>k[0]===v));if(!g)return 'App';
